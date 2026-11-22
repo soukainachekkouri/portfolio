@@ -41,11 +41,11 @@
 
   /* Typo des stats */
   --stat-font: var(--font-num);
-  --stat-size: clamp(2.5rem, 5vw, 4rem);
+  --stat-size: clamp(2.25rem, 3.6vw, 3rem);
   --stat-weight: 500;
   --stat-color: var(--crit-1);
   --label-font: var(--font-sans);
-  --label-size: .85rem;
+  --label-size: 1.0625rem;
 }
 
 /* ===== Thème CLAIR ===== */
@@ -218,7 +218,7 @@ body:has(dialog[open]) .main { overflow: hidden; }
 /* Chiffres : invisibles en désordre, visibles une fois en ordre */
 .stats { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(2rem, 5vw, 4rem); }
 .stat {
-  display: grid; gap: .4rem; justify-items: start; text-align: left;
+  display: grid; gap: .3rem; justify-items: start; text-align: left;
   opacity: 0; transform: translateY(12px); transition: opacity .9s var(--ease), transform .9s var(--ease);
 }
 .stat .big {
@@ -226,9 +226,9 @@ body:has(dialog[open]) .main { overflow: hidden; }
   font-weight: var(--stat-weight); line-height: 1; color: var(--stat-color);
 }
 .stat .label {
-  font-family: var(--label-font); font-size: var(--label-size); color: var(--text); letter-spacing: .02em;
+  font-family: var(--label-font); font-size: var(--label-size); font-weight: 500; color: var(--text); line-height: 1.3;
 }
-.stat .sub { font-size: .8125rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.stat .sub { font-size: .875rem; color: var(--muted); line-height: 1.4; }
 
 .hero.is-ordered .stat { opacity: 1; transform: none; }
 .hero.is-ordered .stat + .stat { transition-delay: .15s; }
@@ -277,6 +277,10 @@ body:has(dialog[open]) .main { overflow: hidden; }
 .tag { font-size: .8125rem; letter-spacing: .02em; color: var(--muted); }
 .face strong { font-weight: 600; font-size: clamp(.78rem, 1.55vh, 1.05rem); line-height: 1.25; }
 
+.tag.spec {
+  color: var(--tone); line-height: 1.2; letter-spacing: 0; font-size: .6875rem; min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent); border-radius: 999px; padding: .2rem .5rem;
+}
 .crit { display: flex; align-items: center; justify-content: space-between; gap: .4rem; font-size: .8125rem; color: var(--muted); letter-spacing: .02em; }
 .dots { display: flex; gap: 4px; }
 .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
@@ -375,6 +379,18 @@ body:has(dialog[open]) .main { overflow: hidden; }
 .fopt:hover { background: var(--hover); }
 .fopt input { width: 16px; height: 16px; flex: none; margin: 0; accent-color: var(--btn); }
 .fopt .ico { width: 14px; height: 14px; }
+.fkw { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.fkw[hidden] { display: none; }
+.fkw-label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: .2rem; }
+.fkw button {
+  font: inherit; font-size: .8125rem; color: var(--text); background: none; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; min-height: 36px;
+  transition: border-color .3s var(--ease), background .3s var(--ease);
+}
+.fkw button i { font-style: normal; font-family: var(--font-num); color: var(--muted); margin-left: .4rem; }
+.fkw button:hover { border-color: var(--crit-1); }
+.fkw button[aria-pressed="true"] { border-color: var(--crit-1); background: color-mix(in srgb, var(--crit-1) 16%, transparent); }
+.fkw button:focus-visible { outline: 2px solid var(--crit-1); outline-offset: 3px; }
 .fclear { background: none; border: 0; color: var(--crit-1); font: inherit; font-size: .875rem; min-height: 44px; padding: 0 .5rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .fclear[hidden] { display: none; }
 

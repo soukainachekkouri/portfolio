@@ -40,7 +40,16 @@
         example: "Portail, Contrôle utilisateurs, Candidature : l'ouverture et la clôture de chaque plateforme sont les grands jalons métier."
       },
       'SOU-302': {
-        desc: "Cent demandes ne se traitent pas dans l'ordre d'arrivée. Je les regroupe, j'évalue la valeur et l'effort, puis je dis clairement non à ce qui peut attendre."
+        desc: "Cent demandes ne se traitent pas dans l'ordre d'arrivée. Je les regroupe, j'évalue la valeur et l'effort, puis je dis clairement non à ce qui peut attendre.",
+        example: "SociaNova : priorisation du périmètre de la V1 avec les 3 PO, les développeurs et la QA : une cinquantaine de modules peu utilisés laissés de côté, et un MVP du tableau de bord et de la recherche intelligente pour pouvoir itérer."
+      },
+      'SOU-204': {
+        desc: "Je mets en place le Design System, je le fais évoluer au fil des besoins et je veille à ce qu'il soit adopté par les équipes produit et développement.",
+        example: "Mis en place ou enrichi sur quatre missions : Excellence.ma, Diramino.ma, WeShareBonds et SociaNova (environ 60 composants à SociaNova)."
+      },
+      'SOU-304': {
+        desc: "Je structure les rituels produit et je formalise une Definition of Done partagée avec l'équipe.",
+        example: "WeShareBonds : 30 % de temps de réunion de planification en moins et une Definition of Done formalisée."
       },
       'SOU-303': {
         desc: "Je pose les deux options côte à côte avec leurs risques et ce qu'elles coûtent, puis je fais trancher et je fige le périmètre."
@@ -154,25 +163,29 @@
         example: '80 % des parcours mis en conformité avec la nouvelle réglementation AMF, et 30 % de temps de réunions de planification en moins.',
         skills: ['Conformité AMF', 'Design System', 'Product Backlog', 'Roadmap', 'Agilité'] },
       { row: 'exp', title: 'SociaNova', role: 'Product Designer & Product Owner', contract: 'CDI', place: 'Paris',
-        start: '2024-05', end: 'now',
-        desc: 'Logiciel médico-social (SaaS) évoluant dans un environnement réglementé.',
+        start: '2024-05', end: '2026-06',
+        desc: 'Logiciel SaaS médico-social évoluant dans un environnement réglementé. Équipe : 1 Product Designer & Product Owner, 3 PO dont 1 expert métier, 4 développeurs fullstack, 1 QA.',
         highlights: [
-          'Pilotage de la refonte complète de la solution (UX, UI et structuration des parcours et du backlog produit) en collaboration étroite avec les équipes tech'
+          'Refonte d’un logiciel ancien dont les parcours étaient redondants et l’information difficile à trouver, avec les 3 PO, les développeurs et la QA'
         ],
         designer: [
-          'Conception et amélioration continue de parcours utilisateurs complexes (délivrance, prescriptions sécurisées, procédures administratives, outil de facturation)',
-          'Mise en place, évolution et adoption continue d’un Design System au sein des équipes produit et développement',
-          'Garantie de la cohérence et de la qualité du design de la solution auprès de l’ensemble des parties prenantes'
+          'Responsabilité du design de la solution : parcours rendus plus lisibles et cohérents',
+          'Conception et amélioration continue de parcours complexes (délivrance, prescriptions sécurisées, procédures administratives, outil de facturation)',
+          'Formulaires personnalisés pour les nouveaux modules, notamment la prescription sécurisée et les demandes d’asile',
+          'Accès au dossier usager depuis la recherche intelligente et la barre latérale, avec moins de clics',
+          'Enrichissement du Design System existant (environ 60 composants) et accompagnement de son adoption par les équipes produit et développement',
+          'Garantie de la cohérence et de la qualité du design auprès des parties prenantes'
         ],
         owner: [
-          'Définition des spécifications fonctionnelles, rédaction des user stories et animation des sessions de refinement',
-          'Construction, priorisation et pilotage du Product Backlog',
-          'Contribution active à la définition de la roadmap produit et à la priorisation des engagements',
+          'Accompagnement des 3 PO sur leurs parcours, leurs spécifications et leurs maquettes',
+          'Cadrage du périmètre de la V1 avec les développeurs fullstack et la QA : une cinquantaine de modules peu utilisés volontairement laissés de côté',
+          'Cadrage d’un MVP du tableau de bord et de la recherche intelligente, pour pouvoir itérer',
+          'Contribution à la roadmap produit et à la priorisation des engagements',
           'Animation d’ateliers de cadrage, de discovery et de conception avec l’équipe produit',
-          'Pilotage du suivi des développements, validation des interfaces et priorisation des anomalies'
+          'Suivi des développements, validation des interfaces et priorisation des anomalies'
         ],
-        example: 'V1 fonctionnelle livrée en 3 mois sur un périmètre de plus de 100 modules.',
-        skills: ['UX / UI', 'Design System', 'Product Backlog', 'Roadmap', 'Discovery'] },
+        example: 'V1 fonctionnelle livrée en février 2025 sur un périmètre de plus de 100 modules, après avoir écarté une cinquantaine de modules peu utilisés.',
+        skills: ['UX / UI', 'Design System', 'Roadmap', 'Discovery', 'Priorisation'] },
   
       { row: 'perso', title: 'Evendear · lancement du MVP', url: 'https://evendear.app/',
         image: 'img/evendear.webp', imageAlt: 'Page d’accueil d’Evendear : « Des lettres à ouvrir au bon moment »',
@@ -192,11 +205,34 @@
           { type:'frise',    caption, items:[{l, w}] } */
     const EPICS = [
       {
-        key: 'PRJ-1', title: 'WeShareBonds',
+        key: 'PRJ-1', title: 'SociaNova',
+        status: 'done', progress: 100,
+        before: 'Un logiciel ancien, des parcours redondants et une information difficile à trouver',
+        after: 'Une V1 livrée en 3 mois, sur un périmètre de plus de 100 modules',
+        role: 'Product Designer & Product Owner', period: 'Mai 2024 – juin 2026',
+        team: '1 Product Designer & Product Owner, 3 PO dont 1 expert métier, 4 développeurs fullstack, 1 QA',
+        tickets: ['SOU-204', 'SOU-302'],
+        context: 'SociaNova est un logiciel SaaS médico-social qui évolue dans un environnement réglementé. La solution existante reposait sur des usages anciens et proposait plusieurs façons d’effectuer une même action.',
+        problem: [
+          'L’information était difficile à retrouver et certains parcours multipliaient les étapes pour réaliser une même action.',
+          'Je devais contribuer à rendre l’expérience plus lisible et cohérente tout en livrant une V1 fonctionnelle en trois mois.',
+          'Le périmètre devait être priorisé : une cinquantaine de modules peu utilisés ont été volontairement laissés de côté.'
+        ],
+        did: 'J’ai assuré le rôle de Product Designer & Product Owner, en prenant la responsabilité du design et en accompagnant les trois PO sur leurs parcours, leurs spécifications et leurs maquettes. Avec les quatre développeurs fullstack et la QA, nous avons cadré le périmètre de la V1. Nous avons prévu un MVP du tableau de bord et de la recherche intelligente pour pouvoir itérer. J’ai également enrichi le Design System existant et accompagné son adoption par les équipes produit et développement.',
+        result: [
+          'V1 fonctionnelle livrée en février 2025, en 3 mois, sur un périmètre de plus de 100 modules.',
+          'Design System enrichi, avec environ 60 composants.',
+          'Accès au dossier usager depuis la recherche intelligente et la barre latérale, avec moins de clics.',
+          'Formulaires personnalisés pour les nouveaux modules, notamment la prescription sécurisée et les demandes d’asile.'
+        ],
+        visual: null
+      },
+      {
+        key: 'PRJ-2', title: 'WeShareBonds',
         status: 'done', progress: 100,
         before: 'Un projet en retard de 18 mois sur sa roadmap, à mettre en conformité', after: 'Une V1 conforme livrée : 80 % des parcours mis en conformité',
         role: 'Product Designer & Product Owner', period: 'Déc. 2022 – févr. 2024', team: 'À renseigner',
-        tickets: ['SOU-101', 'SOU-201'],
+        tickets: ['SOU-101', 'SOU-201', 'SOU-304'],
         context: "WeShareBonds est une plateforme de financement participatif agréée PSFP par l’AMF (n° FP-2023-6), proposant trois catégories d’investissements immobiliers : crowdfunding immobilier, transaction immobilière et immobilier fractionné.",
         problem: [
           "Mettre la plateforme en conformité avec le nouveau cadre réglementaire européen avant l’échéance d’agrément PSFP, tout en repensant les parcours utilisateurs sur les plans graphique et technique.",
@@ -209,18 +245,6 @@
           '30 % de temps de réunion de planification en moins grâce à la structuration des rituels.',
           '1 Definition of Done formalisée et partagée avec l’équipe.'
         ],
-        visual: null
-      },
-      {
-        key: 'PRJ-2', title: 'SociaNova',
-        status: 'progress',
-        before: 'Un logiciel médico-social à refondre dans un environnement réglementé', after: 'Une V1 fonctionnelle livrée en 3 mois, sur plus de 100 modules',
-        role: 'Product Designer & Product Owner', period: 'Depuis mai 2024', team: 'À renseigner',
-        tickets: [],
-        context: "Logiciel médico-social (SaaS) évoluant dans un environnement réglementé. Poste en CDI, à Paris, depuis mai 2024.",
-        problem: "Refondre toute la solution (UX, UI, structuration des parcours et du backlog produit), en collaboration étroite avec les équipes tech, sur un périmètre produit étendu.",
-        did: "J’ai piloté la refonte complète de la solution. J’ai défini les spécifications fonctionnelles, rédigé les user stories et animé les sessions de refinement, construit et priorisé le Product Backlog, et contribué à la roadmap et à la priorisation des engagements. J’ai animé des ateliers de cadrage, de discovery et de conception, conçu et amélioré en continu des parcours complexes (délivrance, prescriptions sécurisées, procédures administratives, outil de facturation), et mis en place un Design System adopté par les équipes produit et développement. Je garantis la cohérence et la qualité du design auprès des parties prenantes, et je pilote le suivi des développements, la validation des interfaces et la priorisation des anomalies.",
-        result: "Une V1 fonctionnelle livrée en 3 mois, sur un périmètre de plus de 100 modules, et un Design System adopté par les équipes produit et développement.",
         visual: null
       },
       {
@@ -284,10 +308,34 @@
     /* Commentaires affichés dans les fiches des tickets et des epics, façon Jira.
        Clé = identifiant du ticket (SOU-101…) ou de l'epic (PRJ-1…).
        Chaque commentaire : { author, role, date: 'AAAA-MM-JJ', text }
-       Exemple : 'PRJ-1': [{ author: 'Prénom Nom', role: 'CPO, WeShareBonds', date: '2024-02-15', text: '…' }]
+       Exemple : 'PRJ-1': [{ author: 'Prénom Nom', role: 'CPO, SociaNova', date: '2024-02-15', text: '…' }]
        (idéal pour une recommandation d'un collègue ou d'un manager, avec son accord)
        Sans commentaire, la fiche affiche « Aucun commentaire » et le champ pour en écrire un. */
     const COMMENTS = {};
+  
+    /* Mots-clés des tickets : tes métiers les plus utilisés.
+       Ils sont retrouvés par la recherche du Board, listés en raccourcis sous le champ, et affichés dans la fiche du ticket.
+       SYNONYMES : ce que l'on peut taper pour retrouver un mot-clé (ex. « po » trouve les tickets « backlog »). */
+    const KEYWORDS = {
+      'SOU-101': ['Conformité', 'AMF', 'Périmètre', 'User stories'],
+      'SOU-102': ['Discovery', 'Ateliers', 'Cadrage', 'Parties prenantes'],
+      'SOU-103': ['Discovery', 'Benchmark', 'Recherche'],
+      'SOU-201': ['Parcours', 'UX', 'Conformité'],
+      'SOU-202': ['UX writing', 'Parcours', 'Conformité'],
+      'SOU-203': ['Accessibilité', 'Recette'],
+      'SOU-204': ['Design System', 'Composants', 'Adoption'],
+      'SOU-301': ['Roadmap', 'Jalons', 'Pilotage', 'Recette'],
+      'SOU-302': ['Backlog', 'Priorisation', 'Périmètre', 'MVP', 'Roadmap'],
+      'SOU-303': ['MVP', 'Arbitrage', 'Roadmap', 'Périmètre'],
+      'SOU-304': ['Sprint', 'Agilité', 'Rituels', 'Definition of Done']
+    };
+    const SYNONYMES = {
+      'ds': ['design system'], 'po': ['product owner', 'backlog'], 'agile': ['sprint', 'rituels'], 'scrum': ['sprint', 'rituels'],
+      'dod': ['definition of done'], 'a11y': ['accessibilité'], 'wcag': ['accessibilité'], 'regle': ['conformité'],
+      'reglementaire': ['conformité'], 'psfp': ['conformité'], 'ui': ['design system', 'parcours'], 'data': ['données']
+    };
+    // Raccourcis affichés sous le champ de recherche (dans cet ordre) : tes métiers les plus utilisés
+    const RACCOURCIS = ['Design System', 'Backlog', 'Roadmap', 'Discovery', 'Conformité', 'Parcours', 'Recette', 'Sprint', 'Accessibilité'];
   
     /* Page « Principes »
        PRINCIPLES : icon ('c-eye' | 'c-rule' | 'c-data' | 'c-target' …, voir le sprite), title, text,
@@ -305,7 +353,7 @@
         text: 'Comprendre comment elle circule pour savoir ce qu’elle permet de décider, et ce qu’elle ne permet pas.' }
     ];
     const RESULTS = [
-      { n: '4', l: 'Design Systems conçus ou mis en place', src: 'Excellence.ma, Diramino.ma, WeShareBonds, SociaNova' },
+      { n: '4', l: 'Design Systems conçus, mis en place ou enrichis', src: 'Excellence.ma, Diramino.ma, WeShareBonds, SociaNova' },
       { n: '100+', l: 'modules couverts par une V1 livrée en 3 mois', src: 'SociaNova' },
       { n: '80 %', l: 'des parcours mis en conformité avec la nouvelle réglementation AMF', src: 'WeShareBonds' },
       { n: '−30 %', l: 'de temps passé en réunions de planification', src: 'WeShareBonds' }
@@ -544,8 +592,8 @@
        ================================================================== */
     const hero = $('hero');
     const orderBtn = $('order-btn');        // « Mettre en ordre » : range le tableau
+    const contactLink = $('contact-link');
     const projectsLink = $('projects-link');  // une fois en ordre, le même bouton mène aux projets
-    const resetBtn = $('reset');
     const fronts = hero.querySelectorAll('.face.front');
     const backs = hero.querySelectorAll('.face.back');
   
@@ -553,7 +601,7 @@
       hero.classList.toggle('is-ordered', on);
       orderBtn.hidden = on;
       projectsLink.hidden = !on;
-      resetBtn.hidden = !on;
+      contactLink.hidden = !on;   // « Me contacter » n'apparaît qu'en mode ordonné
       // Les lecteurs d'écran ne lisent que la face visible
       fronts.forEach((f) => f.setAttribute('aria-hidden', String(on)));
       backs.forEach((f) => f.setAttribute('aria-hidden', String(!on)));
@@ -561,7 +609,6 @@
   
     // Le bouton qu'on vient d'utiliser disparaît : le focus passe au suivant pour ne pas être perdu
     orderBtn.addEventListener('click', () => { setOrdered(true); projectsLink.focus({ preventScroll: true }); });
-    resetBtn.addEventListener('click', () => { setOrdered(false); orderBtn.focus({ preventScroll: true }); });
   
     setOrdered(false);
   
@@ -588,7 +635,12 @@
         epic: EPIC_OF.get(key),
         hasProject: 'project' in t.dataset,
         labels: [...t.querySelectorAll('.t-tags .chip:not(.proj)')].map((c) => c.textContent.trim()),
-        text: norm(`${key} ${t.querySelector('.t-title').textContent} ${t.querySelector('.t-tags').textContent}`)
+        // tout ce qu'on peut chercher : clé, titre, libellés, texte de la fiche, mots-clés, nom du projet lié
+        text: norm([
+          key, t.querySelector('.t-title').textContent, t.querySelector('.t-tags').textContent,
+          (DETAILS[key] || {}).desc, (DETAILS[key] || {}).example, (KEYWORDS[key] || []).join(' '),
+          (EPICS.find((e) => e.key === EPIC_OF.get(key)) || {}).title
+        ].filter(Boolean).join(' '))
       });
     });
     const allInfo = [...INFO.values()];
@@ -637,10 +689,15 @@
   
     function applyFilters(announce) {
       const q = norm(search.value.trim());
+      // Chaque mot doit se retrouver dans le ticket (ou l'un de ses synonymes)
+      const words = q.split(/\s+/).filter(Boolean);
+      // Un mot de 1 ou 2 lettres (« po », « ds ») ne se cherche que comme mot entier, pour éviter les faux résultats
+      const has = (text, w) => (w.length < 3 ? new RegExp(`(^|[^a-z0-9])${w.replace(/[^a-z0-9]/g, '')}([^a-z0-9]|$)`).test(text) : text.includes(w));
+      const found = (text) => words.every((w) => has(text, w) || (SYNONYMES[w] || []).some((s) => text.includes(norm(s))));
       let shown = 0;
       TICKETS.forEach((t, key) => {
         const i = INFO.get(key);
-        const ok = (!q || i.text.includes(q)) && GROUPS.every((g) => !picked[g.id].size || g.test(i, picked[g.id]));
+        const ok = found(i.text) && GROUPS.every((g) => !picked[g.id].size || g.test(i, picked[g.id]));
         t.hidden = !ok;
         if (ok) shown++;
       });
@@ -660,7 +717,8 @@
         col.querySelector('.col-empty').hidden = n > 0;
       });
       // Annonce aux lecteurs d'écran (role="status")
-      status.textContent = announce ? `${shown} ticket${shown > 1 ? 's' : ''} affiché${shown > 1 ? 's' : ''}` : '';
+      status.textContent = announce ? `${shown} ticket${shown > 1 ? 's' : ''} affiché${shown > 1 ? 's' : ''}` + (q ? ` pour « ${search.value.trim()} »` : '') : '';
+      kwBtns.forEach((b) => b.setAttribute('aria-pressed', String(norm(b.dataset.kw) === q)));
     }
   
     // Ouverture / fermeture des listes
@@ -712,6 +770,23 @@
       applyFilters(true);
       search.focus();
     });
+    // Raccourcis : les mots-clés les plus fréquents dans les tickets, et la liste de suggestions du champ
+    const kwCount = new Map();
+    Object.entries(KEYWORDS).forEach(([k, list]) => { if (TICKETS.has(k)) list.forEach((w) => kwCount.set(w, (kwCount.get(w) || 0) + 1)); });
+    const kwSorted = [...kwCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr'));
+    $('bf-datalist').innerHTML = kwSorted.map(([w]) => `<option value="${esc(w)}">`).join('');
+    const kwBox = $('bf-kw');
+    kwBox.innerHTML = '<span class="fkw-label" aria-hidden="true">Mots-clés</span>' +
+      (RACCOURCIS.filter((w) => kwCount.has(w)).map((w) => [w, kwCount.get(w)])).slice(0, 10).map(([w, n]) => `<button type="button" data-kw="${esc(w)}" aria-pressed="false">${esc(w)}<i>${n}</i></button>`).join('');
+    kwBox.hidden = !kwSorted.length;
+    const kwBtns = [...kwBox.querySelectorAll('button')];
+    kwBox.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      // un second clic sur le mot-clé actif retire la recherche
+      search.value = norm(search.value.trim()) === norm(b.dataset.kw) ? '' : b.dataset.kw;
+      applyFilters(true);
+    });
     applyFilters(false);
   
     function openTicket(key) {
@@ -730,6 +805,7 @@
           v: `<button class="rel" type="button" data-epic="${esc(ep.key)}">${icon('epic', 'ty-epic')}<b>${esc(ep.key)}</b><span>${esc(ep.title)}</span></button>` });
       }
       meta.push({ k: 'Libellés', full: true, v: t.querySelector('.t-tags').innerHTML });
+      if ((KEYWORDS[key] || []).length) meta.push({ k: 'Mots-clés', full: true, v: chips(KEYWORDS[key]) });
       openModal({
         keyHtml: `${icon(type, 'ty-' + type)}<b>${esc(key)}</b> · ${TYPES[type]}`,
         title: t.querySelector('.t-title').textContent,
@@ -1224,4 +1300,3 @@
       apply(root.dataset.theme === 'light' ? 'light' : 'dark');
     })();
   })();
-  
