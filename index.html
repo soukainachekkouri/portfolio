@@ -37,6 +37,7 @@
   <symbol id="i-brief" viewBox="0 0 16 16"><rect x="2" y="5" width="12" height="8" rx="1.5"/><path d="M6 5V3.5h4V5M2 8.5h12"/></symbol>
   <symbol id="i-ms" viewBox="0 0 16 16"><path d="M8 2.5l5.5 5.5L8 13.5 2.5 8z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c2 2 2 9 0 11M8 2.5c-2 2-2 9 0 11"/></symbol>
   <symbol id="i-mail" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5"/></symbol>
   <symbol id="i-link" viewBox="0 0 16 16"><path d="M6 3.5H3.5v9h9V10M9.5 2.5h4v4M13.5 2.5L7.5 8.5"/></symbol>
   <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3M6 8h4M6 10.5h4"/></symbol>
@@ -105,6 +106,7 @@
 
   <!-- Bouton de thème (desktop) -->
   <div class="sb-theme">
+    <button class="sb-link lang-btn" type="button" data-lang-btn aria-label="Switch to English"></button>
     <button class="sb-link theme-btn" type="button" aria-label="Passer en mode clair" title="Passer en mode clair">
       <svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg><span class="lbl">Mode clair</span>
     </button>
@@ -113,7 +115,8 @@
   <p class="sb-foot">© <span id="year"></span> Souky</p>
 </aside>
 
-<!-- Bouton de thème flottant (mobile) -->
+<!-- Boutons flottants (mobile) : langue et thème -->
+<button class="theme-fab lang-fab" type="button" data-lang-btn aria-label="Switch to English"></button>
 <button class="theme-fab theme-btn" type="button" aria-label="Passer en mode clair" title="Passer en mode clair">
   <svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>
 </button>
@@ -134,7 +137,6 @@
         <p class="hero-pos">Product designer et product owner sur des produits complexes et réglementés : finance, médico-social. Je cherche un CDI ou des missions.</p>
         <div class="cta">
           <a class="btn primary" id="projects-link" href="#projets">Voir mes projets</a>
-          <button class="btn" id="order-btn" type="button">Voir comment je range le chaos</button>
           <a class="btn" id="contact-link" href="#contact" hidden>Me contacter</a>
         </div>
       </div>
@@ -612,6 +614,7 @@
   </div>
 </dialog>
 
+<script src="js/en.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

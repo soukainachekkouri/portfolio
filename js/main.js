@@ -739,7 +739,6 @@
        4. Hero : désordre / ordre, bouton suiveur
        ================================================================== */
     const hero = $('hero');
-    const orderBtn = $('order-btn');        // « Mettre en ordre » : range le tableau
     const contactLink = $('contact-link');
     const projectsLink = $('projects-link');  // une fois en ordre, le même bouton mène aux projets
     const fronts = hero.querySelectorAll('.face.front');
@@ -747,15 +746,52 @@
   
     function setOrdered(on) {
       hero.classList.toggle('is-ordered', on);
-      orderBtn.hidden = on;
       contactLink.hidden = !on;   // « Me contacter » n'apparaît qu'en mode ordonné
       // Les lecteurs d'écran ne lisent que la face visible
       fronts.forEach((f) => f.setAttribute('aria-hidden', String(on)));
       backs.forEach((f) => f.setAttribute('aria-hidden', String(!on)));
     }
   
-    // Le bouton qu'on vient d'utiliser disparaît : le focus passe à « Voir mes projets » pour ne pas être perdu
-    orderBtn.addEventListener('click', () => { setOrdered(true); projectsLink.focus({ preventScroll: true }); });
+    // Animation d'arrivée : les cartes sont d'abord en désordre, puis brassées une courte seconde,
+    // puis elles se rangent une à une dans la grille et se retournent. Aucun bouton : tout se fait seul.
+    // Sans animation si la personne a désactivé les animations dans son système.
+    const cards = [...hero.querySelectorAll('.card')];
+    cards.forEach((c) => {   // rang de la carte dans la grille : sert à décaler le départ de chacune
+      const st = getComputedStyle(c);
+      c.style.setProperty('--o', String((parseInt(st.getPropertyValue('--cy'), 10) - 1) * 3 + (parseInt(st.getPropertyValue('--cx'), 10) - 1)));
+    });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let played = false;
+    let shuffleTimer = null;
+    function playOrder() {
+      if (played) return;
+      played = true;
+      if (reduceMotion.matches) return setOrdered(true);
+      const rnd = (n) => Math.round((Math.random() * 2 - 1) * n);
+      cards.forEach((c) => {
+        c.style.setProperty('--sx', rnd(46) + 'px');
+        c.style.setProperty('--sy', rnd(46) + 'px');
+        c.style.setProperty('--sr', rnd(14) + 'deg');
+      });
+      hero.classList.add('is-shuffling');
+      shuffleTimer = setTimeout(() => { shuffleTimer = null; setOrdered(true); hero.classList.remove('is-shuffling'); }, 720);
+    }
+    // À chaque arrivée sur l'accueil : le désordre s'affiche un instant, puis l'animation démarre.
+    // Quand on quitte l'accueil, les cartes sont remises en désordre (la page est masquée, ça ne se voit pas),
+    // pour que l'animation se rejoue au retour. Si on arrive directement sur une autre page, elle attend l'accueil.
+    let timer = null;
+    const watch = new MutationObserver(() => arm());
+    function arm() {
+      if (hero.classList.contains('is-active')) {
+        if (!played && !timer) timer = setTimeout(() => { timer = null; if (hero.classList.contains('is-active')) playOrder(); }, 1200);
+        return;
+      }
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (shuffleTimer) { clearTimeout(shuffleTimer); shuffleTimer = null; }
+      if (played) { played = false; hero.classList.remove('is-shuffling'); setOrdered(false); }
+    }
+    watch.observe(hero, { attributes: true, attributeFilter: ['class'] });
+    arm();
   
     setOrdered(false);
   
@@ -1481,5 +1517,4 @@
   
     trDom(document.body);   // textes générés par le script (listes, filtres, chronologie…)
   })();
-  
   
