@@ -1517,4 +1517,3 @@
   
     trDom(document.body);   // textes générés par le script (listes, filtres, chronologie…)
   })();
-  
