@@ -77,7 +77,7 @@
     let DETAILS = {
       'SOU-101': {
         desc: "Une obligation est rarement formulée comme un besoin produit. Je la reformule en objectifs, en cas d'usage et en critères d'acceptation que l'équipe peut réellement livrer.",
-        example: "WeShareBonds : 10 mois pour rendre toute la plateforme conforme, avec des parcours distincts pour les investisseurs avertis et non avertis."
+        example: "WeShareBonds : parcours conforme livré en 7 mois (inscription, investissement, suivi) ; éléments d’UI, améliorations hors conformité et refonte du robot d’investissement mis de côté."
       },
       'SOU-102': {
         desc: "Trois attentes différentes donnent souvent trois produits. Je mets les attentes à plat, je tranche avec les décideurs et je garde une phrase d'objectif que tout le monde peut répéter."
@@ -88,7 +88,7 @@
       },
       'SOU-201': {
         desc: "Quand deux publics ont des règles différentes, je dessine leurs parcours l'un à côté de l'autre pour voir exactement où ils divergent, et pourquoi.",
-        example: "Investisseurs avertis et non avertis : ce que la règle impose d'un côté, ce qui relève d'un choix d'interface de l'autre."
+        example: "Investisseur non averti : test de connaissances, simulation de capacité à subir des pertes, avertissement sur les risques et délai de réflexion de 4 jours ; l’averti n’a pas ces étapes."
       },
       'SOU-202': {
         desc: "Une contrainte devient utile quand l'utilisateur sait quoi faire, dans quel ordre et pourquoi. Je réécris le texte jusqu'à ce qu'il tienne en une phrase."
@@ -109,7 +109,7 @@
         example: "Mis en place ou enrichi sur quatre missions : Excellence.ma, Diramino.ma, WeShareBonds et OGiRYS 360 (environ 60 composants à OGiRYS 360)."
       },
       'SOU-304': {
-        desc: "Je structure les rituels produit et je formalise une Definition of Done partagée avec l'équipe.",
+        desc: "Je remets en place les rituels produit, la Definition of Done et la Definition of Ready, partagées avec l'équipe.",
         example: "WeShareBonds : reprise de la DoD et de la DoR, sprints avec objectifs, refinement ramené d’une journée et demie à 2 heures par semaine : 30 % de temps de réunion de planification en moins."
       },
       'SOU-303': {
@@ -181,15 +181,15 @@
         skills: ['Design System', 'Lean', 'Product Backlog', 'Roadmap', 'Emails fonctionnels'] },
       { row: 'exp', title: 'WeShareBonds', role: 'Product Designer & Product Owner', contract: 'CDI', place: 'Paris',
         start: '2022-12', end: '2024-02',
-        desc: 'Plateforme de financement participatif agréée PSFP par l’AMF : 10 mois pour la rendre conforme, sinon l’agrément était perdu.',
+        desc: 'Plateforme de financement participatif agréée PSFP par l’AMF, à rendre conforme sous peine de perdre l’agrément.',
         highlights: [
-          'Enjeu : 10 mois pour rendre la plateforme conforme, sous peine de perdre l’agrément',
+          'Enjeu : rendre la plateforme conforme dans un délai de 10 mois, sous peine de perdre l’agrément',
           'Méthode : cadre agile repris dès la première semaine (DoD, DoR, sprints avec objectifs)',
-          'Livraison : V1 à V1.3 en trois itérations, puis 2 mois d’itération supplémentaires'
+          'Livraison : plateforme conforme en 7 mois (V1 à V1.3), puis amélioration continue'
         ],
         designer: [
           'Design System complété : tous les composants qui manquaient, à partir d’un template existant',
-          'Parcours d’inscription et d’investissement différenciés entre investisseurs avertis et non avertis, avec leurs alertes',
+          'Parcours d’inscription et d’investissement différenciés : pour le non averti, test de connaissances, simulation de pertes, avertissements et délai de réflexion de 4 jours',
           'Suivi du portefeuille d’investissement selon le profil, avec maquettes et prototypes'
         ],
         owner: [
@@ -200,7 +200,7 @@
           'Roadmap, priorisation du Product Backlog et coordination produit / tech',
           'Suivi des développements, recette fonctionnelle et validation graphique'
         ],
-        example: 'Plateforme entièrement conforme en 10 mois, et 30 % de temps de réunion de planification en moins.',
+        example: 'Plateforme entièrement conforme en 7 mois (sur 10 disponibles), et 30 % de temps de réunion de planification en moins.',
         skills: ['Conformité AMF', 'Design System', 'Product Backlog', 'Roadmap', 'Agilité'] },
       { row: 'exp', title: 'SociaNova', role: 'Product Designer & Product Owner', contract: 'CDI', place: 'Paris',
         start: '2024-05', end: '2026-06',
@@ -236,7 +236,7 @@
     /* Projets (epics)
        key      : identifiant affiché (PRJ-1…) : le numéro suit l'ordre chronologique, le plus ancien en premier
        role     : texte, ou liste d'étiquettes (ex. ['PM', 'Product Designer'])
-       status   : 'done' (Livré) | 'progress' (En cours)   ← à vérifier
+       status   : 'done' (Livré) | 'progress' (En cours) | 'off' (Décommissionné : ma version n'est plus en ligne)
        progress : avancement en % (facultatif : sans valeur, pas de barre)
        urlOff : si le site n'est plus ma version, texte de l'infobulle (le lien devient non cliquable)
        url / proto : liens « Site » et « Prototype » affichés dans le panneau Détails (facultatifs ; url sert aussi de lien à l'image)
@@ -281,8 +281,8 @@
       },
       {
         key: 'PRJ-2', title: 'WeShareBonds',
-        status: 'done', progress: 100,
-        before: 'Une plateforme non conforme, avec 10 mois pour sauver l’agrément', after: 'Toute la plateforme conforme et livrée en 10 mois, puis itérée',
+        status: 'off',
+        before: 'Une plateforme non conforme et un agrément à sauver', after: 'Toute la plateforme conforme, livrée en 7 mois sur un délai de 10, puis itérée',
         role: ['Product Designer', 'Product Owner'], period: 'Déc. 2022 – févr. 2024', team: '4 développeurs (1 front, 3 fullstack) et 1 lead dev / CTO',
         tickets: ['SOU-101', 'SOU-201', 'SOU-304', 'SOU-204'],
         context: "WeShareBonds est une plateforme de financement participatif agréée PSFP par l’AMF (n° FP-2023-6) : crowdfunding immobilier, transaction immobilière et immobilier fractionné. Le projet repartait d’un template, d’un Design System posé et d’écrans isolés (calcul et affichage d’un investissement), sans parcours conforme.",
@@ -294,24 +294,25 @@
         did: [
           "Product Designer & Product Owner. Dès la première semaine : un premier refinement d’une journée et demie, avec 6 à 7 tickets passés en revue.",
           "Cadre agile : reprise de la Definition of Done et de la Definition of Ready pour des tickets plus simples ; sprints avec objectifs, rétrospectives et plans d’action.",
-          "Design : Design System complété, parcours d’inscription et d’investissement différenciés (averti ou non averti, avec leurs alertes), suivi du portefeuille, prototypes.",
+          "Design : Design System complété ; parcours d’inscription et d’investissement différenciés (pour le non averti : test de connaissances, simulation de capacité à subir des pertes, avertissement sur les risques, délai de réflexion de 4 jours et fiche d’informations clés) ; suivi du portefeuille ; prototypes.",
           "Spécification des tickets et animation des ateliers."
         ],
         result: [
-          'Toute la plateforme conforme, livrée en 10 mois : inscription et investissement différenciés entre investisseurs avertis et non avertis, puis suivi du portefeuille.',
-          'V1 à V1.3 en 3 itérations, puis 2 mois d’itération supplémentaires.',
-          'Refinement ramené d’une journée et demie (première semaine) à 2 heures par semaine au bout de 2 sprints : 30 % de temps de réunion de planification en moins, et des sprints avec objectifs et une charge cohérente avec le nombre de développeurs.',
-          'Definition of Done et Definition of Ready reprises et partagées avec l’équipe.'
+          'Toute la plateforme conforme, livrée en 7 mois sur les 10 disponibles : inscription, investissement et suivi du portefeuille.',
+          'Agrément PSFP délivré par l’AMF en juillet 2023.',
+          'V1 à V1.3 en 3 itérations, puis amélioration continue jusqu’à la fin de la mission.',
+          'Refinement ramené d’une journée et demie (première semaine) à 2 heures par semaine au bout de 2 sprints : 30 % de temps de réunion de planification en moins, avec une charge cohérente pour les développeurs.'
         ],
-        decision: 'Reprendre le cadre agile dès la première semaine (Definition of Done, Definition of Ready, sprints avec objectifs) avant de produire, pour que quatre développeurs tiennent le délai de 10 mois.',
+        decision: 'Tenir le délai en livrant d’abord le parcours conforme (inscription, investissement, suivi des investissements) et en mettant de côté les éléments d’UI, les améliorations mineures hors conformité (accompagnement) et la refonte graphique du robot d’investissement. Préalable : reprendre le cadre agile dès la première semaine (DoD, DoR, sprints avec objectifs).',
         measure: [
-          '« 10 mois » : le délai restant avant la perte de l’agrément, tenu pour toute la plateforme.',
+          '« 7 mois sur 10 » : la plateforme conforme a été livrée en 7 mois, sur les 10 mois disponibles avant la perte de l’agrément.',
           '« 30 % » : le temps de réunion de planification en moins, après le passage d’un refinement d’une journée et demie à 2 heures par semaine.',
-          '« V1 à V1.3 » : trois itérations livrées sur la plateforme conforme.'
+          '« V1 à V1.3 » : trois itérations livrées sur la plateforme conforme.',
+          '« 14 mois » : la durée du poste, soit 7 mois pour livrer la plateforme conforme, puis l’amélioration continue jusqu’à la fin de la mission.'
         ],
         visual: {
           type: 'frise', caption: 'De l’arrivée à la plateforme conforme',
-          items: [{ l: 'Arrivée', w: '10 mois pour la conformité' }, { l: 'Cadre agile', w: 'DoD, DoR, sprints' }, { l: 'Plateforme conforme', w: 'V1 à V1.3 · 10 mois' }, { l: 'Itération', w: '+ 2 mois' }]
+          items: [{ l: 'Arrivée', w: 'Délai de 10 mois' }, { l: 'Cadre agile', w: 'DoD, DoR, sprints' }, { l: 'Plateforme conforme', w: 'V1 à V1.3 · 7 mois' }, { l: 'Amélioration continue', w: 'jusqu’à la fin de la mission' }]
         }
       },
       {
@@ -350,7 +351,7 @@
       },
       {
         key: 'PRJ-1', title: 'Diramino.ma',
-        status: 'done',
+        status: 'off',
         before: "Une plateforme d’aide à l’indépendance financière à refondre", after: "Des parcours en deux lots et un Design System dédié",
         role: ['Product Designer'], period: "Juil. 2021 – avr. 2022 (environ 10 mois), freelance", team: 'À renseigner',
         url: 'https://diramino.ma', urlOff: "Le site en ligne n’est plus ma version : elle a été remplacée par celle du designer que l’équipe a intégré en interne.",
@@ -471,7 +472,7 @@
         proof: { kind: 'ticket', ref: 'SOU-103', fact: 'Benchmark de Rekrute, Welcome to the Jungle et LinkedIn avant de dessiner (jobfit).' } },
       { icon: 'c-rule', title: 'Rendre l’obligation lisible',
         text: 'Une contrainte réglementaire devient utile quand on sait quoi faire, dans quel ordre, et pourquoi.',
-        proof: { kind: 'exp', ref: 'WeShareBonds', fact: 'Inscription et investissement différenciés entre investisseurs avertis et non avertis, alertes comprises, sur une plateforme entièrement conforme en 10 mois.' } },
+        proof: { kind: 'exp', ref: 'WeShareBonds', fact: 'Test de connaissances, simulation de pertes, avertissements et délai de réflexion de 4 jours pour le non averti, sur une plateforme conforme en 7 mois.' } },
       { icon: 'c-data', title: 'Décider avec la donnée',
         text: 'Je regarde comment la donnée circule pour savoir ce qu’elle permet de décider.',
         proof: { kind: 'epic', ref: 'PRJ-4', fact: 'Une cinquantaine de modules peu utilisés écartés pour livrer la V1 en 3 mois.' } }
@@ -546,7 +547,7 @@
   
     const TYPES = { story: 'Story', task: tr('Tâche'), epic: 'Epic' };
     const PRIOS = { high: 'Haute', medium: 'Moyenne' };
-    const STATUS = { done: tr('Livré'), progress: tr('En cours') };
+    const STATUS = { done: tr('Livré'), progress: tr('En cours'), off: tr('Décommissionné') };
   
     /* ==================================================================
        3. Modale partagée (tickets, chronologie, projets, backlog)
@@ -1480,6 +1481,5 @@
   
     trDom(document.body);   // textes générés par le script (listes, filtres, chronologie…)
   })();
-  
   
   

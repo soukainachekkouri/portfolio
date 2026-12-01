@@ -15,7 +15,7 @@
       DETAILS: {
         'SOU-101': {
           desc: 'An obligation is rarely written as a product need. I rewrite it as goals, use cases and acceptance criteria the team can actually deliver.',
-          example: 'WeShareBonds: 10 months to bring the whole platform into compliance, with separate journeys for informed and non-informed investors.'
+          example: 'WeShareBonds: compliant journey delivered in 7 months (sign-up, investment, tracking); UI elements, improvements outside compliance and the investment robot redesign set aside.'
         },
         'SOU-102': {
           desc: 'Three different expectations often become three different products. I lay the expectations side by side, get decision-makers to choose, and keep one goal sentence everyone can repeat.'
@@ -26,7 +26,7 @@
         },
         'SOU-201': {
           desc: 'When two audiences follow different rules, I draw their journeys side by side to see exactly where they diverge, and why.',
-          example: 'Informed and non-informed investors: what the rule imposes on one side, what is an interface choice on the other.'
+          example: 'Non-informed investor: knowledge test, simulation of the ability to bear losses, risk warning and a 4-day reflection period; the informed investor skips these steps.'
         },
         'SOU-202': {
           desc: 'A constraint becomes useful when users know what to do, in what order and why. I rewrite the text until it fits in one sentence.'
@@ -47,7 +47,7 @@
           example: 'Set up or enriched on four assignments: Excellence.ma, Diramino.ma, WeShareBonds and OGiRYS 360 (about 60 components at OGiRYS 360).'
         },
         'SOU-304': {
-          desc: 'I structure product rituals and formalize a Definition of Done shared with the team.',
+          desc: 'I put the product rituals back in place, along with the Definition of Done and the Definition of Ready, shared with the team.',
           example: 'WeShareBonds: Definition of Done and Definition of Ready reworked, sprints with goals, refinement brought down from a day and a half to 2 hours a week: 30% less time in planning meetings.'
         },
         'SOU-303': {
@@ -101,15 +101,15 @@
         },
         /* 6 WeShareBonds */ {
           contract: 'Permanent contract (CDI)',
-          desc: 'A crowdfunding platform licensed as a PSFP by the AMF (French financial regulator): 10 months to bring it into compliance, otherwise the licence was lost.',
+          desc: 'A crowdfunding platform licensed as a PSFP by the AMF (French financial regulator), to be brought into compliance or the licence would be lost.',
           highlights: [
-            'Challenge: 10 months to bring the platform into compliance, or lose the licence',
+            'Challenge: bring the platform into compliance within 10 months, or lose the licence',
             'Method: agile framework reintroduced from the first week (DoD, DoR, sprints with goals)',
-            'Delivery: V1 to V1.3 in three iterations, then 2 more months of iteration'
+            'Delivery: compliant platform in 7 months (V1 to V1.3), then continuous improvement'
           ],
           designer: [
             'Completed the Design System: every missing component, starting from an existing template',
-            'Sign-up and investment journeys differentiated between informed and non-informed investors, with their warnings',
+            'Sign-up and investment journeys differentiated: for the non-informed investor, knowledge test, loss simulation, warnings and a 4-day reflection period',
             'Investment portfolio tracking by client profile, with mockups and prototypes'
           ],
           owner: [
@@ -120,7 +120,7 @@
             'Roadmap, Product Backlog prioritization and product/tech coordination',
             'Followed development, functional acceptance and visual validation'
           ],
-          example: 'A fully compliant platform in 10 months, and 30% less time in planning meetings.',
+          example: 'A fully compliant platform in 7 months (out of 10 available), and 30% less time in planning meetings.',
           skills: ['AMF compliance', 'Design System', 'Product Backlog', 'Roadmap', 'Agile']
         },
         /* 7 SociaNova */ {
@@ -181,8 +181,8 @@
           }
         },
         /* 1 WeShareBonds */ {
-          before: 'A non-compliant platform, with 10 months to save the licence',
-          after: 'The whole platform compliant and delivered in 10 months, then iterated on',
+          before: 'A non-compliant platform and a licence to save',
+          after: 'The whole platform compliant, delivered in 7 months out of a 10-month deadline, then iterated on',
           period: 'Dec. 2022 – Feb. 2024',
           team: '4 developers (1 front-end, 3 fullstack) and 1 lead dev / CTO',
           context: 'WeShareBonds is a crowdfunding platform licensed as a PSFP by the AMF (no. FP-2023-6): real-estate crowdfunding, property transactions and fractional real estate. The project started from a template, an existing Design System and isolated screens (investment calculation and display), with no compliant journey.',
@@ -194,24 +194,25 @@
           did: [
             'Product Designer & Product Owner. From the first week: a first refinement lasting a day and a half, with 6 to 7 tickets reviewed.',
             'Agile framework: reworked the Definition of Done and the Definition of Ready for simpler tickets; sprints with goals, retrospectives and action plans.',
-            'Design: completed the Design System, sign-up and investment journeys differentiated (informed or non-informed, with their warnings), portfolio tracking, prototypes.',
+            'Design: completed the Design System; sign-up and investment journeys differentiated (for the non-informed investor: knowledge test, loss-bearing simulation, risk warning, 4-day reflection period and key information sheet); portfolio tracking; prototypes.',
             'Ticket specifications and workshop facilitation.'
           ],
           result: [
-            'The whole platform compliant, delivered in 10 months: sign-up and investment differentiated between informed and non-informed investors, then portfolio tracking.',
-            'V1 to V1.3 in 3 iterations, then 2 more months of iteration.',
-            'Refinement brought down from a day and a half (first week) to 2 hours a week after 2 sprints: 30% less planning meeting time, and sprints with goals and a workload consistent with the number of developers.',
-            'Definition of Done and Definition of Ready reworked and shared with the team.'
+            'The whole platform compliant, delivered in 7 of the 10 available months: sign-up, investment and portfolio tracking.',
+            'PSFP licence granted by the AMF in July 2023.',
+            'V1 to V1.3 in 3 iterations, then continuous improvement until the end of the assignment.',
+            'Refinement brought down from a day and a half (first week) to 2 hours a week after 2 sprints: 30% less planning meeting time, with a workload consistent for the developers.'
           ],
-          decision: 'Reintroduce the agile framework from the first week (Definition of Done, Definition of Ready, sprints with goals) before producing, so that four developers could meet the 10-month deadline.',
+          decision: 'Meet the deadline by delivering the compliant journey first (sign-up, investment, investment tracking) and setting aside UI elements, minor improvements outside compliance (user guidance) and the visual redesign of the investment robot. Prerequisite: reintroduce the agile framework from the first week (DoD, DoR, sprints with goals).',
           measure: [
-            '“10 months”: the time left before the licence was lost, met for the whole platform.',
+            '“7 months out of 10”: the compliant platform was delivered in 7 months, out of the 10 months available before the licence was lost.',
             '“30%”: the planning meeting time saved after moving from a day-and-a-half refinement to 2 hours a week.',
-            '“V1 to V1.3”: three iterations delivered on the compliant platform.'
+            '“V1 to V1.3”: three iterations delivered on the compliant platform.',
+            '“14 months”: the length of the role, i.e. 7 months to deliver the compliant platform, then continuous improvement until the end of the assignment.'
           ],
           visual: {
             caption: 'From arrival to the compliant platform',
-            items: [{ l: 'Arrival', w: '10 months to comply' }, { l: 'Agile framework', w: 'DoD, DoR, sprints' }, { l: 'Compliant platform', w: 'V1 to V1.3 · 10 months' }, { l: 'Iteration', w: '+ 2 months' }]
+            items: [{ l: 'Arrival', w: '10-month deadline' }, { l: 'Agile framework', w: 'DoD, DoR, sprints' }, { l: 'Compliant platform', w: 'V1 to V1.3 · 7 months' }, { l: 'Continuous improvement', w: 'until the end of the assignment' }]
           }
         },
         /* 2 SI-RP */ {
@@ -295,7 +296,7 @@
           proof: { fact: 'Benchmark of Rekrute, Welcome to the Jungle and LinkedIn before designing (jobfit).' } },
         { title: 'Make the obligation readable',
           text: 'A regulatory constraint becomes useful when you know what to do, in what order, and why.',
-          proof: { fact: 'Sign-up and investment journeys differentiated between informed and non-informed investors, warnings included, on a platform fully compliant in 10 months.' } },
+          proof: { fact: 'Knowledge test, loss simulation, warnings and a 4-day reflection period for the non-informed investor, on a platform compliant in 7 months.' } },
         { title: 'Decide with data',
           text: 'I look at how data flows to know what it allows us to decide.',
           proof: { fact: 'About fifty little-used modules set aside to deliver V1 in 3 months.' } }
@@ -511,6 +512,7 @@
       'Aucun commentaire pour l’instant.': 'No comments yet.',
       'Ajouter un commentaire…': 'Add a comment…',
       'Ajouter un commentaire sur': 'Add a comment on',
+      'Décommissionné': 'Decommissioned',
       'Revenir à l’epic': 'Back to epic',
       "Comment je m'y prends": 'How I go about it',
       'Envoyer': 'Send',
@@ -520,4 +522,5 @@
       'Après : ': 'After: ',
       'Cadrer le périmètre': 'Scope it'
     }
-  };  
+  };
+    
