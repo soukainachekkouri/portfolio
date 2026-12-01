@@ -729,7 +729,7 @@
       }
       // Liens internes : d'un epic vers un ticket, et d'un ticket vers son epic
       const t = e.target.closest('[data-ticket]');
-      if (t) return openTicket(t.dataset.ticket);
+      if (t) return openTicket(t.dataset.ticket, currentEpicKey);
       const ep = e.target.closest('[data-epic]');
       if (ep) openEpic(ep.dataset.epic);
     });
@@ -931,12 +931,22 @@
     search.addEventListener('input', updateSuggestions);
     applyFilters(false);
   
-    function openTicket(key) {
+    // Epic affiché dans la fiche ouverte : sert à revenir au bon epic depuis un ticket (comme le fil d'Ariane de Jira)
+    let currentEpicKey = null;
+    modal.addEventListener('close', () => { currentEpicKey = null; });
+  
+    function openTicket(key, fromEpicKey) {
       const t = TICKETS.get(key);
       if (!t) return;
       const { type, prio, pillar } = t.dataset;
       const d = DETAILS[key] || {};
-      const ep = EPICS.find((e) => e.tickets.includes(key));
+      // L'epic d'où l'on vient s'il cite ce ticket, sinon le premier epic qui le cite
+      const from = EPICS.find((e) => e.key === fromEpicKey && e.tickets.includes(key));
+      const ep = from || EPICS.find((e) => e.tickets.includes(key));
+      currentEpicKey = null;
+      const crumb = ep
+        ? `<button class="crumb-epic" type="button" data-epic="${esc(ep.key)}" aria-label="${esc(tr('Revenir à l’epic'))} ${esc(ep.title)}">${icon('epic', 'ty-epic')}<b>${esc(ep.key)}</b><span>${esc(ep.title)}</span></button><span class="crumb-sep" aria-hidden="true">/</span>`
+        : '';
       const meta = [
         { k: 'Pilier', v: esc(pillar) }
       ];
@@ -946,7 +956,7 @@
       }
       meta.push({ k: 'Libellés', full: true, v: t.querySelector('.t-tags').innerHTML });
       openModal({
-        keyHtml: `${icon(type, 'ty-' + type)}<b>${esc(key)}</b> · ${TYPES[type]}`,
+        keyHtml: `${crumb}${icon(type, 'ty-' + type)}<b>${esc(key)}</b> · ${TYPES[type]}`,
         title: t.querySelector('.t-title').textContent,
         sections: [
           { h: "Comment je m'y prends", p: d.desc },
@@ -1173,6 +1183,7 @@
     function openEpic(key) {
       const e = EPIC_BY_KEY.get(key);
       if (!e) return;
+      currentEpicKey = key;
       openModal({
         keyHtml: `${icon('epic', 'ty-epic')}<b>${esc(e.key)}</b> · Epic`,
         title: e.title,
@@ -1469,5 +1480,6 @@
   
     trDom(document.body);   // textes générés par le script (listes, filtres, chronologie…)
   })();
+  
   
   

@@ -511,6 +511,7 @@
       'Aucun commentaire pour l’instant.': 'No comments yet.',
       'Ajouter un commentaire…': 'Add a comment…',
       'Ajouter un commentaire sur': 'Add a comment on',
+      'Revenir à l’epic': 'Back to epic',
       "Comment je m'y prends": 'How I go about it',
       'Envoyer': 'Send',
       'Annuler': 'Cancel',
@@ -519,5 +520,4 @@
       'Après : ': 'After: ',
       'Cadrer le périmètre': 'Scope it'
     }
-  };
-  
+  };  

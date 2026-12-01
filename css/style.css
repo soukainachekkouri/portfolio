@@ -671,6 +671,7 @@ body:has(dialog[open]) .main { overflow: hidden; }
   padding: .9rem 1.25rem; border-bottom: 1px solid var(--line); flex: none;
 }
 .dr-key { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--muted); }
+.dr-key { flex-wrap: wrap; }
 .dr-key b { color: var(--text); font-weight: 600; font-family: var(--font-num); }
 .dr-close {
   background: none; border: 1px solid var(--line); border-radius: 8px; width: 44px; height: 44px;
@@ -896,3 +897,20 @@ body:has(dialog[open]) .main { overflow: hidden; }
 @media (max-width: 900px) { .wwm-grid { grid-template-columns: 1fr; } }
 
 .gadget { border: 1px solid var(--border); border-radius: 10px; background: var(--surface-1); padding: 1rem 1.1rem; display: grid; gap: .8rem; }
+
+/* Langue : bouton FR / EN (barre latérale sur ordinateur, bouton flottant sur mobile) */
+.lang-fab { right: 4.25rem; place-items: center; }
+
+/* Bouton de langue : uniquement le drapeau */
+.flag { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(128,128,128,.45); display: block; flex: none; }
+.sb-link.lang-btn { appearance: none; border: 0; background: none; font-family: inherit; width: 100%; text-align: left; cursor: pointer; display: flex; align-items: center; min-height: 44px; }
+.sb-link.lang-btn:hover { background: var(--chip-bg); }
+.lang-fab .flag { width: 22px; height: 15px; }
+
+/* Fil d'Ariane d'un ticket : l'epic parent, cliquable, avant la clé du ticket */
+.crumb-epic { display: inline-flex; align-items: center; gap: .4rem; font: inherit; font-size: .85rem; color: var(--crit-1); background: none; border: 0; padding: .35rem .2rem; min-height: 32px; cursor: pointer; border-radius: 4px; max-width: 100%; }
+.crumb-epic:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.crumb-epic b { color: inherit; }
+.crumb-epic span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 14rem; }
+.crumb-epic:focus-visible { outline: 2px solid var(--crit-1); outline-offset: 2px; }
+.crumb-sep { color: var(--muted); }
