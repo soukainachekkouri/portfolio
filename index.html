@@ -36,6 +36,7 @@
   <symbol id="i-cap" viewBox="0 0 16 16"><path d="M1.5 6L8 3l6.5 3L8 9z"/><path d="M4 7.5V11c1 1.2 2.3 1.8 4 1.8s3-.6 4-1.8V7.5"/></symbol>
   <symbol id="i-brief" viewBox="0 0 16 16"><rect x="2" y="5" width="12" height="8" rx="1.5"/><path d="M6 5V3.5h4V5M2 8.5h12"/></symbol>
   <symbol id="i-ms" viewBox="0 0 16 16"><path d="M8 2.5l5.5 5.5L8 13.5 2.5 8z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></symbol>
   <symbol id="i-mail" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5"/></symbol>
   <symbol id="i-link" viewBox="0 0 16 16"><path d="M6 3.5H3.5v9h9V10M9.5 2.5h4v4M13.5 2.5L7.5 8.5"/></symbol>
   <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3M6 8h4M6 10.5h4"/></symbol>
@@ -97,7 +98,7 @@
         <li><a class="sb-link" href="#parcours" data-nav="parcours"><svg class="ico" aria-hidden="true"><use href="#i-timeline"/></svg><span class="lbl" data-s="Chrono">Chronologie</span><span class="num">03</span></a></li>
         <li><a class="sb-link" href="#projets" data-nav="projets"><svg class="ico" aria-hidden="true"><use href="#i-epic"/></svg><span class="lbl">Epics</span><span class="num">04</span></a></li>
         <li><a class="sb-link" href="#suite" data-nav="suite"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="lbl">Backlog</span><span class="num">05</span></a></li>
-        <li class="only-mobile"><a class="sb-link" href="#contact" data-nav="contact"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="lbl">Créer</span></a></li>
+        <li><a class="sb-link" href="#contact" data-nav="contact"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl">Contact</span><span class="num">06</span></a></li>
       </ul>
     </div>
   </nav>
@@ -130,9 +131,10 @@
           <span class="line">Je transforme la complexité</span>
           <span class="answer">en solution <em>simple</em>.</span>
         </h1>
+        <p class="hero-pos">Product designer et product owner sur des produits complexes et réglementés : finance, médico-social. Je cherche un CDI ou des missions.</p>
         <div class="cta">
-          <button class="btn primary" id="order-btn" type="button">Mettre en ordre</button>
-          <a class="btn primary" id="projects-link" href="#projets" hidden>Voir mes projets</a>
+          <a class="btn primary" id="projects-link" href="#projets">Voir mes projets</a>
+          <button class="btn" id="order-btn" type="button">Voir comment je range le chaos</button>
           <a class="btn" id="contact-link" href="#contact" hidden>Me contacter</a>
         </div>
       </div>
@@ -140,14 +142,19 @@
       <!-- Chiffres : visibles une fois le tableau en ordre -->
       <div class="stats">
         <div class="stat">
-      <span class="big">+4</span>
+      <span class="big">+5</span>
       <span class="label">ans d'expérience</span>
       <span class="sub">Produit · UX · pilotage</span>
     </div>
         <div class="stat">
       <span class="big" id="stat-projects">5</span>
       <span class="label">projets</span>
-      <span class="sub">Refonte · conformité · plateformes</span>
+      <span class="sub">Refonte · conformité</span>
+    </div>
+        <div class="stat">
+      <span class="big">100+</span>
+      <span class="label">modules en V1</span>
+      <span class="sub">OGiRYS 360 · 3 mois</span>
     </div>
       </div>
     </div>
@@ -301,7 +308,7 @@
     <div class="work-head reveal">
       <p class="eyebrow"><span>02</span>Ce que je fais</p>
       <h2 id="t-travail">Entre ce que la règle impose et ce que <em>l'usager</em> comprend.</h2>
-      <p class="lead">Mon quotidien ressemble à un board : des besoins à cadrer, des parcours à concevoir, des livraisons à piloter. Ouvre un ticket pour voir comment je m'y prends.</p>
+      <p class="lead">Mon travail en trois temps : cadrer, concevoir, piloter. Clique sur un ticket pour voir un exemple réel.</p>
     </div>
 
     <!-- Barre du board -->
@@ -317,7 +324,6 @@
         </div>
         <div class="fdrops" id="fdrops"></div>
         <button class="fclear" id="bf-clear" type="button" hidden>Effacer les filtres</button>
-        <div class="fkw" id="bf-kw" role="group" aria-label="Mots-clés fréquents" hidden></div>
         <p class="sr" id="filter-status" role="status"></p>
       </div>
     </div>
@@ -346,7 +352,7 @@
           </span>
         </button>
 
-        <button class="ticket" type="button" data-key="SOU-103" data-type="task" data-prio="medium" data-pillar="Cadrer" data-project="1" style="--i:2">
+        <button class="ticket" type="button" data-key="SOU-103" data-type="task" data-prio="medium" data-pillar="Cadrer" style="--i:2">
           <span class="t-title">Benchmarker l'existant avant de dessiner</span>
           <span class="t-tags"><span class="chip">Recherche</span><span class="chip proj">jobfit</span></span>
           <span class="t-meta">
@@ -388,7 +394,7 @@
 
         <button class="ticket" type="button" data-key="SOU-204" data-type="task" data-prio="high" data-pillar="Concevoir" data-project="1" style="--i:4">
           <span class="t-title">Mettre en place un Design System et le faire adopter</span>
-          <span class="t-tags"><span class="chip">Design System</span><span class="chip proj">SociaNova</span></span>
+          <span class="t-tags"><span class="chip">Design System</span><span class="chip proj">OGiRYS 360</span></span>
           <span class="t-meta">
             <span class="t-key"><svg class="ico ty-task" aria-hidden="true"><use href="#i-task"/></svg>SOU-204</span>
             <span class="t-right"><svg class="ico prio-high" aria-hidden="true"><use href="#i-high"/></svg><span class="avatar" aria-hidden="true">S</span></span>
@@ -401,7 +407,7 @@
 
         <button class="ticket" type="button" data-key="SOU-301" data-type="epic" data-prio="high" data-pillar="Piloter" data-project="1" style="--i:2">
           <span class="t-title">Tenir le calendrier de trois plateformes liées</span>
-          <span class="t-tags"><span class="chip">Jalons</span><span class="chip proj">SI à trois plateformes</span></span>
+          <span class="t-tags"><span class="chip">Jalons</span><span class="chip proj">SI-RP</span></span>
           <span class="t-meta">
             <span class="t-key"><svg class="ico ty-epic" aria-hidden="true"><use href="#i-epic"/></svg>SOU-301</span>
             <span class="t-right"><svg class="ico prio-high" aria-hidden="true"><use href="#i-high"/></svg><span class="avatar" aria-hidden="true">S</span></span>
@@ -410,7 +416,7 @@
 
         <button class="ticket" type="button" data-key="SOU-302" data-type="task" data-prio="medium" data-pillar="Piloter" data-project="1" style="--i:3">
           <span class="t-title">Prioriser un backlog qui déborde</span>
-          <span class="t-tags"><span class="chip">Backlog</span><span class="chip proj">SociaNova</span></span>
+          <span class="t-tags"><span class="chip">Backlog</span><span class="chip proj">OGiRYS 360</span></span>
           <span class="t-meta">
             <span class="t-key"><svg class="ico ty-task" aria-hidden="true"><use href="#i-task"/></svg>SOU-302</span>
             <span class="t-right"><svg class="ico prio-medium" aria-hidden="true"><use href="#i-medium"/></svg><span class="avatar" aria-hidden="true">S</span></span>
@@ -446,7 +452,7 @@
     <div class="work-head reveal">
       <p class="eyebrow"><span>03</span>Mon parcours</p>
       <h2 id="t-parcours">D'où je viens, jusqu'à ce que je <em>construis</em>.</h2>
-      <p class="lead">Ma chronologie, version roadmap : ce qui dure en barres, ce qui marque en jalons. Clique sur un élément pour voir le détail.</p>
+      <p class="lead">Ma chronologie, version roadmap : ce qui dure en barres, ce qui marque en jalons. Les losanges posés sur une barre sont des missions clients : survole-les pour voir leur nom. Clique sur un élément pour voir le détail.</p>
     </div>
 
     <div class="board-bar reveal">
@@ -489,8 +495,8 @@
 
     <div class="work-head reveal">
       <p class="eyebrow"><span>05</span>Ce qui m'attend</p>
-      <h2 id="t-suite">La suite du backlog : ce que j'ai <em>envie</em> de construire.</h2>
-      <p class="lead">Quelques sujets qui me motivent pour la suite, classés par horizon. Ouvre-en un pour voir pourquoi il m'attire.</p>
+      <h2 id="t-suite">Ce que je cherche <em>ensuite</em>.</h2>
+      <p class="lead">Les sujets sur lesquels je veux travailler après, classés par horizon. Ouvre-en un pour voir pourquoi il m'attire.</p>
     </div>
 
     <div class="board-bar reveal">
@@ -498,6 +504,38 @@
     </div>
 
     <div class="backlog reveal" id="backlog" role="group" aria-label="Backlog : ce qui m'attend"></div>
+
+    <section class="wwm reveal" aria-labelledby="wwm-t">
+      <h3 id="wwm-t">Travailler avec moi</h3>
+      <p class="wwm-lead">Pour une mission ou un poste : ce que je prends en charge, comment je travaille et ce que je cherche.</p>
+      <div class="wwm-grid">
+        <div class="gadget">
+          <h4>Ce que je prends en charge</h4>
+          <ul>
+            <li>Refonte de plateforme : parcours et Design System</li>
+            <li>Product backlog et roadmap</li>
+            <li>Landing pages, dashboards SaaS et newsletters</li>
+          </ul>
+        </div>
+        <div class="gadget">
+          <h4>Comment je travaille</h4>
+          <ul>
+            <li>Par lots, en lean : rechercher, designer, tester, itérer</li>
+            <li>Un Design System livré avec les parcours</li>
+            <li>Suivi des développements et recette</li>
+          </ul>
+        </div>
+        <div class="gadget">
+          <h4>Ce que je cherche</h4>
+          <ul>
+            <li>Un CDI ou des missions</li>
+            <li>Des produits complexes et réglementés</li>
+          </ul>
+          <a class="btn primary" href="#contact">Me contacter</a>
+        </div>
+      </div>
+    </section>
+
 
   </div>
 </section>
@@ -578,3 +616,4 @@
 <script src="js/main.js" defer></script>
 </body>
 </html>
+

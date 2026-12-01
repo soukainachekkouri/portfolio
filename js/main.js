@@ -41,11 +41,11 @@
       },
       'SOU-302': {
         desc: "Cent demandes ne se traitent pas dans l'ordre d'arrivée. Je les regroupe, j'évalue la valeur et l'effort, puis je dis clairement non à ce qui peut attendre.",
-        example: "SociaNova : priorisation du périmètre de la V1 avec les 3 PO, les développeurs et la QA : une cinquantaine de modules peu utilisés laissés de côté, et un MVP du tableau de bord et de la recherche intelligente pour pouvoir itérer."
+        example: "OGiRYS 360 : priorisation du périmètre de la V1 avec les 3 PO, les développeurs et la QA : une cinquantaine de modules peu utilisés laissés de côté, et un MVP du tableau de bord et de la recherche intelligente pour pouvoir itérer."
       },
       'SOU-204': {
         desc: "Je mets en place le Design System, je le fais évoluer au fil des besoins et je veille à ce qu'il soit adopté par les équipes produit et développement.",
-        example: "Mis en place ou enrichi sur quatre missions : Excellence.ma, Diramino.ma, WeShareBonds et SociaNova (environ 60 composants à SociaNova)."
+        example: "Mis en place ou enrichi sur quatre missions : Excellence.ma, Diramino.ma, WeShareBonds et OGiRYS 360 (environ 60 composants à OGiRYS 360)."
       },
       'SOU-304': {
         desc: "Je structure les rituels produit et je formalise une Definition of Done partagée avec l'équipe.",
@@ -90,7 +90,7 @@
         desc: 'Missions de product designer en freelance, depuis juillet 2021.',
         tabs: [
           { label: 'Excellence.ma', sections: [
-            { h: 'Mission · 8 mois', p: 'Refonte totale de la plateforme de retail.' },
+            { h: 'Résumé', p: 'Une plateforme de retail à refondre entièrement. En environ 8 mois, j’ai conçu et livré son nouveau parcours en deux lots, selon une logique de lean thinking (chercher, designer, tester, itérer), avec un Design System et des e-mails fonctionnels pour garder une expérience cohérente de bout en bout.' },
             { h: "Ce que j'ai fait", list: [
               'Conception et livraison du parcours utilisateur en 2 lots dans une logique de lean thinking : rechercher, designer, tester, itérer',
               'Conception et livraison du Design System',
@@ -100,9 +100,9 @@
             ] }
           ] },
           { label: 'Diramino.ma', sections: [
-            { h: 'Mission · 10 mois', p: 'Plateforme de formation en ligne.' },
+            { h: 'Résumé', p: 'Une plateforme pour aider les jeunes Marocains à gagner en indépendance financière, à repenser de bout en bout. En environ 10 mois, j’ai piloté sa refonte : des parcours conçus en deux lots, testés et améliorés au fil de l’eau, et un Design System pour que l’ensemble reste cohérent.' },
             { h: "Ce que j'ai fait", list: [
-              'Pilotage de la refonte complète de la plateforme de formation',
+              'Pilotage de la refonte complète de la plateforme d’aide à l’indépendance financière',
               'Conception et livraison des parcours utilisateurs en deux lots, dans une démarche Lean (recherche, conception, tests et itérations)',
               'Mise en place et livraison d’un Design System dédié à la plateforme',
               'Construction et priorisation du Product Backlog',
@@ -119,11 +119,11 @@
           ] }
         ],
         skills: ['Design System', 'Lean', 'Product Backlog', 'Roadmap', 'Landing pages', 'Emails / newsletters'] },
-      { row: 'exp', title: 'Diramino.ma', parent: 'Freelance', role: 'Product Designer', contract: 'Freelance', duration: '10 mois', approx: true,
+      { row: 'exp', title: 'Diramino.ma', url: 'https://diramino.ma', urlOff: 'Le site en ligne n’est plus ma version : elle a été remplacée par celle du designer que l’équipe a intégré en interne.', parent: 'Freelance', role: 'Product Designer', contract: 'Freelance', duration: '10 mois', approx: true,
         start: '2021-07', end: '2022-04',
-        desc: 'Plateforme de formation en ligne.',
+        desc: 'Une plateforme pour aider les jeunes Marocains à gagner en indépendance financière, à repenser de bout en bout. En environ 10 mois, j’ai piloté sa refonte : des parcours conçus en deux lots, testés et améliorés au fil de l’eau, et un Design System pour que l’ensemble reste cohérent.',
         bullets: [
-          'Pilotage de la refonte complète de la plateforme de formation',
+          'Pilotage de la refonte complète de la plateforme d’aide à l’indépendance financière',
           'Conception et livraison des parcours utilisateurs en deux lots, dans une démarche Lean (recherche, conception, tests et itérations)',
           'Mise en place et livraison d’un Design System dédié à la plateforme',
           'Construction et priorisation du Product Backlog',
@@ -132,7 +132,7 @@
         skills: ['Design System', 'Lean', 'Product Backlog', 'Roadmap'] },
       { row: 'exp', title: 'Excellence.ma', parent: 'Freelance', role: 'Product Designer', contract: 'Freelance', duration: '8 mois', approx: true,
         start: '2022-05', end: '2022-12',
-        desc: 'Refonte totale de la plateforme de retail.',
+        desc: 'Une plateforme de retail à refondre entièrement. En environ 8 mois, j’ai conçu et livré son nouveau parcours en deux lots, selon une logique de lean thinking (chercher, designer, tester, itérer), avec un Design System et des e-mails fonctionnels pour garder une expérience cohérente de bout en bout.',
         bullets: [
           'Conception et livraison du parcours utilisateur en 2 lots dans une logique de lean thinking : rechercher, designer, tester, itérer',
           'Conception et livraison du Design System',
@@ -149,7 +149,7 @@
         ],
         designer: [
           'Conception et amélioration continue des parcours utilisateurs clés (inscription, investissement, profil)',
-          'Mise en conformité de 80 % des parcours avec la nouvelle réglementation AMF',
+          'Mise en conformité de 80 % des parcours que j’ai pris en main, avec la nouvelle réglementation AMF',
           'Mise en place, intégration et évolution continue du Design System'
         ],
         owner: [
@@ -160,11 +160,11 @@
           'Suivi des développements, de la recette fonctionnelle et de la validation graphique',
           'Mise en œuvre de pratiques agiles et structuration des rituels produit, conduisant à une réduction de 30 % de la durée des réunions de planification et à la formalisation de la Definition of Done (DoD)'
         ],
-        example: '80 % des parcours mis en conformité avec la nouvelle réglementation AMF, et 30 % de temps de réunions de planification en moins.',
+        example: '80 % des parcours que j’ai pris en main mis en conformité avec la nouvelle réglementation AMF, et 30 % de temps de réunions de planification en moins.',
         skills: ['Conformité AMF', 'Design System', 'Product Backlog', 'Roadmap', 'Agilité'] },
       { row: 'exp', title: 'SociaNova', role: 'Product Designer & Product Owner', contract: 'CDI', place: 'Paris',
         start: '2024-05', end: '2026-06',
-        desc: 'Logiciel SaaS médico-social évoluant dans un environnement réglementé. Équipe : 1 Product Designer & Product Owner, 3 PO dont 1 expert métier, 4 développeurs fullstack, 1 QA.',
+        desc: 'OGiRYS 360, logiciel SaaS médico-social évoluant dans un environnement réglementé. Équipe : 1 Product Designer & Product Owner, 3 PO dont 1 expert métier, 4 développeurs fullstack, 1 QA.',
         highlights: [
           'Refonte d’un logiciel ancien dont les parcours étaient redondants et l’information difficile à trouver, avec les 3 PO, les développeurs et la QA'
         ],
@@ -194,25 +194,32 @@
     ];
   
     /* Projets (epics)
-       key      : identifiant affiché (PRJ-1…)
+       key      : identifiant affiché (PRJ-1…) : le numéro suit l'ordre chronologique, le plus ancien en premier
+       role     : texte, ou liste d'étiquettes (ex. ['PM', 'Product Designer'])
        status   : 'done' (Livré) | 'progress' (En cours)   ← à vérifier
        progress : avancement en % (facultatif : sans valeur, pas de barre)
+       urlOff : si le site n'est plus ma version, texte de l'infobulle (le lien devient non cliquable)
+       url / proto : liens « Site » et « Prototype » affichés dans le panneau Détails (facultatifs ; url sert aussi de lien à l'image)
+       decision / measure : « Décision arbitrée » (texte) et « Comment c'est mesuré » (liste), pour les études de cas complètes
+       issues : liste d'enjeux affichés en étiquettes dans la fiche d'un projet confidentiel
+       hidden : true pour masquer un epic du site sans le supprimer
+       confidential : true pour un projet confidentiel : badge « Confidentiel », et la fiche n'affiche qu'un court résumé (summary) à gauche
        before / after : la ligne « avant → après » visible dans la liste
        tickets  : clés des tickets de la section 02 liés à ce projet
        image / imageAlt / imagePosition / url : capture affichée au-dessus du titre (position : ex. 'center 40%')
        visual   : null, ou un visuel dans la modale :
           { type:'parcours', caption, lanes:[{label, steps:[{t, diff?}]}] }
           { type:'frise',    caption, items:[{l, w}] } */
-    const EPICS = [
+    const EPICS_ALL = [
       {
-        key: 'PRJ-1', title: 'SociaNova',
+        key: 'PRJ-4', title: 'OGiRYS 360',
         status: 'done', progress: 100,
         before: 'Un logiciel ancien, des parcours redondants et une information difficile à trouver',
-        after: 'Une V1 livrée en 3 mois, sur un périmètre de plus de 100 modules',
-        role: 'Product Designer & Product Owner', period: 'Mai 2024 – juin 2026',
+        after: 'Une V1 livrée en 3 mois, sur plus de 100 modules, puis un produit amélioré en continu',
+        role: ['Product Designer', 'Product Owner'], period: 'Mai 2024 – juin 2026',
         team: '1 Product Designer & Product Owner, 3 PO dont 1 expert métier, 4 développeurs fullstack, 1 QA',
         tickets: ['SOU-204', 'SOU-302'],
-        context: 'SociaNova est un logiciel SaaS médico-social qui évolue dans un environnement réglementé. La solution existante reposait sur des usages anciens et proposait plusieurs façons d’effectuer une même action.',
+        context: 'OGiRYS 360, édité par SociaNova, est un logiciel SaaS médico-social qui évolue dans un environnement réglementé. La solution existante reposait sur des usages anciens et proposait plusieurs façons d’effectuer une même action.',
         problem: [
           'L’information était difficile à retrouver et certains parcours multipliaient les étapes pour réaliser une même action.',
           'Je devais contribuer à rendre l’expérience plus lisible et cohérente tout en livrant une V1 fonctionnelle en trois mois.',
@@ -220,18 +227,27 @@
         ],
         did: 'J’ai assuré le rôle de Product Designer & Product Owner, en prenant la responsabilité du design et en accompagnant les trois PO sur leurs parcours, leurs spécifications et leurs maquettes. Avec les quatre développeurs fullstack et la QA, nous avons cadré le périmètre de la V1. Nous avons prévu un MVP du tableau de bord et de la recherche intelligente pour pouvoir itérer. J’ai également enrichi le Design System existant et accompagné son adoption par les équipes produit et développement.',
         result: [
-          'V1 fonctionnelle livrée en février 2025, en 3 mois, sur un périmètre de plus de 100 modules.',
+          'V1 fonctionnelle livrée en février 2025, en 3 mois, sur un périmètre de plus de 100 modules, puis amélioration continue et évolution du produit.',
           'Design System enrichi, avec environ 60 composants.',
           'Accès au dossier usager depuis la recherche intelligente et la barre latérale, avec moins de clics.',
           'Formulaires personnalisés pour les nouveaux modules, notamment la prescription sécurisée et les demandes d’asile.'
         ],
-        visual: null
+        decision: 'Écarter volontairement une cinquantaine de modules peu utilisés pour tenir une V1 en 3 mois, et cadrer un MVP du tableau de bord et de la recherche intelligente pour pouvoir itérer. Arbitrage fait avec les 3 PO, les développeurs fullstack et la QA.',
+        measure: [
+          '« 100+ modules » : le périmètre de la V1 livrée, une fois la cinquantaine de modules peu utilisés écartée.',
+          '« 3 mois » : la durée de la V1, livrée en février 2025. Le produit a ensuite été amélioré en continu.',
+          '« Environ 60 composants » : la taille du Design System existant, que j’ai enrichi.'
+        ],
+        visual: {
+          type: 'frise', caption: 'Du cadrage à l’évolution',
+          items: [{ l: 'Cadrer le périmètre', w: '≈ 50 modules écartés' }, { l: 'Livrer la V1', w: '3 mois · fév. 2025' }, { l: 'Faire évoluer', w: 'Amélioration continue' }]
+        }
       },
       {
         key: 'PRJ-2', title: 'WeShareBonds',
         status: 'done', progress: 100,
-        before: 'Un projet en retard de 18 mois sur sa roadmap, à mettre en conformité', after: 'Une V1 conforme livrée : 80 % des parcours mis en conformité',
-        role: 'Product Designer & Product Owner', period: 'Déc. 2022 – févr. 2024', team: 'À renseigner',
+        before: 'Un projet en retard de 18 mois sur sa roadmap, à mettre en conformité', after: 'Une V1 conforme livrée : 80 % des parcours pris en main mis en conformité',
+        role: ['Product Designer', 'Product Owner'], period: 'Déc. 2022 – févr. 2024', team: 'À renseigner',
         tickets: ['SOU-101', 'SOU-201', 'SOU-304'],
         context: "WeShareBonds est une plateforme de financement participatif agréée PSFP par l’AMF (n° FP-2023-6), proposant trois catégories d’investissements immobiliers : crowdfunding immobilier, transaction immobilière et immobilier fractionné.",
         problem: [
@@ -241,41 +257,107 @@
         ],
         did: "J’ai piloté la conception et la livraison de la V1 en assurant un double rôle de Product Designer et Product Owner. De la refonte des parcours à la coordination des développements, j’ai contribué à structurer le produit, organiser les priorités et accompagner l’équipe jusqu’à la livraison.",
         result: [
-          '80 % des parcours mis en conformité avec les nouvelles exigences réglementaires.',
+          '80 % des parcours que j’ai pris en main mis en conformité avec les nouvelles exigences réglementaires.',
           '30 % de temps de réunion de planification en moins grâce à la structuration des rituels.',
           '1 Definition of Done formalisée et partagée avec l’équipe.'
         ],
-        visual: null
-      },
-      {
-        key: 'PRJ-3', title: 'jobfit',
-        status: 'progress', progress: 60,
-        before: 'Problème de départ (exemple)', after: 'Solution obtenue (exemple)',
-        role: 'À renseigner', period: 'À renseigner', team: 'À renseigner',
-        tickets: ['SOU-103'],
-        context: "À compléter : l'idée, le marché visé, ce qui a lancé le projet.",
-        problem: "À compléter : le problème des candidats ou des recruteurs que tu cherches à résoudre.",
-        did: "À compléter : benchmark, parcours, maquettes, décisions de produit.",
-        result: "À compléter : où en est le projet, premiers retours, prochaines étapes.",
-        visual: null
-      },
-      {
-        key: 'PRJ-4', title: 'SI à trois plateformes',
-        status: 'progress', progress: 80,
-        before: 'Problème de départ (exemple)', after: 'Solution obtenue (exemple)',
-        role: 'À renseigner', period: 'À renseigner', team: 'À renseigner',
-        tickets: ['SOU-301'],
-        context: "À compléter : le périmètre des trois plateformes et leurs liens.",
-        problem: "À compléter : les dépendances, les risques de calendrier, les données qui ne se parlent pas.",
-        did: "À compléter : pilotage, jalons, arbitrages, alignement des parties prenantes.",
-        result: "À compléter : ce qui a été livré, ce qui a changé pour les utilisateurs.",
+        decision: 'Différencier les parcours selon le profil de l’investisseur, averti ou non averti, pour que chacun reçoive les obligations d’information et d’alerte qui le concernent.',
+        measure: [
+          '« 80 % » : la part des parcours que j’ai pris en main qui ont été mis en conformité avec la nouvelle réglementation AMF.',
+          '« 18 mois de retard » : l’écart constaté à mon arrivée, en 2022, sur la roadmap initiale.'
+        ],
         visual: {
-          type: 'frise', caption: 'Jalons des trois plateformes (exemple)',
-          items: [{ l: 'Portail', w: 'à renseigner' }, { l: 'Contrôle utilisateurs', w: 'à renseigner' }, { l: 'Candidature', w: 'à renseigner' }]
+          type: 'frise', caption: 'Du constat à la conformité',
+          items: [{ l: 'Constat', w: '18 mois de retard' }, { l: 'Mise en conformité', w: '80 % des parcours pris en main' }, { l: 'Rituels', w: '−30 % de réunions de planification' }]
         }
       },
       {
-        key: 'PRJ-5', title: 'le Closet',
+        key: 'PRJ-7', title: 'SI-RP',
+        status: 'progress',
+        before: 'À renseigner', after: 'À renseigner',
+        role: ['PM', 'Product Designer'], period: 'À renseigner', team: 'À renseigner',
+        tickets: ['SOU-301'],
+        context: "3 sites dédiés à la représentativité patronale.",
+        problem: "À compléter : l'enjeu de départ pour les utilisateurs et l'organisation.",
+        did: [
+          "PM : je spécifie.",
+          "Product Designer : je réalise les maquettes pour donner vie aux solutions qui découlent des besoins du métier."
+        ],
+        result: "À compléter : ce qui a été livré et ce que ça a changé pour les utilisateurs.",
+        visual: null
+      },
+      {
+        key: 'PRJ-6', title: 'BD3C', confidential: true,
+        status: 'progress',
+        before: 'À renseigner', after: 'À renseigner',
+        role: ['PM'], period: 'À renseigner', team: 'À renseigner',
+        tickets: [],
+        summary: "Remettre à plat un système de données existant : comprendre comment il est construit et comment il produit les chiffres de pilotage, puis le documenter pour que les équipes s'y retrouvent.",
+        issues: ["Cartographie des scénarios", "Schéma de la base de données documenté", "Décisionnel compris et documenté"],
+        visual: null
+      },
+      {
+        key: 'PRJ-5', title: 'SI-Nego', confidential: true,
+        status: 'progress',
+        before: 'À renseigner', after: 'À renseigner',
+        role: ['PM'], period: 'À renseigner', team: 'À renseigner',
+        tickets: [],
+        summary: "Outil de négociation. À compléter : en une ou deux phrases, à quoi il sert et pour qui.",
+        visual: null
+      },
+      {
+        key: 'PRJ-1', title: 'Diramino.ma',
+        status: 'done',
+        before: "Une plateforme d’aide à l’indépendance financière à refondre", after: "Des parcours en deux lots et un Design System dédié",
+        role: ['Product Designer'], period: "Juil. 2021 – avr. 2022 (environ 10 mois), freelance", team: 'À renseigner',
+        url: 'https://diramino.ma', urlOff: "Le site en ligne n’est plus ma version : elle a été remplacée par celle du designer que l’équipe a intégré en interne.",
+        tickets: [],
+        context: "Une plateforme pour aider les jeunes Marocains à gagner en indépendance financière, à repenser de bout en bout. En environ 10 mois, j’ai piloté sa refonte : des parcours conçus en deux lots, testés et améliorés au fil de l’eau, et un Design System pour que l’ensemble reste cohérent.",
+        problem: "À compléter : l'enjeu de départ pour le client et ses utilisateurs.",
+        did: [
+          "Pilotage de la refonte complète de la plateforme d’aide à l’indépendance financière",
+          "Conception et livraison des parcours utilisateurs en deux lots, dans une démarche Lean (recherche, conception, tests et itérations)",
+          "Mise en place et livraison d’un Design System dédié à la plateforme",
+          "Construction et priorisation du Product Backlog",
+          "Suivi des développements et contribution au maintien de la roadmap produit"
+        ],
+        result: "À compléter : ce qui a été livré et ce que ça a changé pour les utilisateurs.",
+        visual: null
+      },
+      {
+        key: 'PRJ-3', title: 'Excellence.ma',
+        status: 'done',
+        before: "Une plateforme de retail à refondre", after: "Un parcours en deux lots et un Design System livrés",
+        role: ['Product Designer'], period: "Mai – déc. 2022 (environ 8 mois), freelance", team: 'À renseigner',
+        tickets: [],
+        context: "Une plateforme de retail à refondre entièrement. En environ 8 mois, j’ai conçu et livré son nouveau parcours en deux lots, selon une logique de lean thinking (chercher, designer, tester, itérer), avec un Design System et des e-mails fonctionnels pour garder une expérience cohérente de bout en bout.",
+        problem: "À compléter : l'enjeu de départ pour le client et ses utilisateurs.",
+        did: [
+          "Conception et livraison du parcours utilisateur en 2 lots, dans une logique de lean thinking : rechercher, designer, tester, itérer",
+          "Conception et livraison du Design System",
+          "Product Backlog (construction et priorisation)",
+          "Suivi des développements et maintien de la Roadmap",
+          "Élaboration et intégration des mails fonctionnels"
+        ],
+        result: "À compléter : ce qui a été livré et ce que ça a changé pour les utilisateurs.",
+        visual: null
+      },
+      {
+        key: 'PRJ-8', title: 'Evendear',
+        status: 'done',
+        before: 'Une idée de produit, portée avec un ami', after: 'Un MVP en ligne depuis le 17 novembre 2026',
+        role: ['Propriétaire'], period: 'MVP lancé le 17 novembre 2026', team: '2 product designers',
+        tickets: [],
+        image: 'img/evendear.webp', url: 'https://evendear.app/',
+        imageAlt: 'Page d’accueil d’Evendear : « Des lettres à ouvrir au bon moment »',
+        context: "Projet personnel lancé avec un ami, lui aussi product designer. Evendear permet d’écrire des lettres, seul ou à plusieurs, qui s’ouvrent le jour J ou le jour où on en a besoin.",
+        problem: "À compléter : le besoin de départ, à qui s’adresse le produit et ce qui existait déjà.",
+        did: "À compléter : ton rôle, les choix de produit et de design, le périmètre du MVP.",
+        result: "Le MVP est en ligne depuis le 17 novembre 2026. À compléter : premiers retours et prochaines étapes.",
+        visual: null
+      },
+      {
+        key: 'PRJ-9', title: 'le Closet', hidden: true,
         status: 'done', progress: 100,
         before: 'Des abonnées qui quittent le service après 3 mois', after: 'Un parcours personnalisé pour les accompagner',
         role: 'À renseigner', period: '2020 · 1 mois', team: '4 personnes',
@@ -290,10 +372,10 @@
         }
       },
       {
-        key: 'PRJ-6', title: 'Dark Tourist',
+        key: 'PRJ-10', title: 'Dark Tourist', hidden: true,
         status: 'done', progress: 100,
         before: 'Un documentaire Netflix à repenser pour le web', after: 'Un web documentaire pour l’épisode 2, au Japon',
-        role: 'UI Design', period: '4 jours', team: 'Individuel',
+        role: ['UI Design'], period: '4 jours', team: 'Individuel',
         tickets: [],
         image: 'img/dark-tourist.webp', imagePosition: 'center 40%',
         imageAlt: 'Écran du web documentaire Dark Tourist : un nuage en forme de champignon noir sur fond rouge, au-dessus d’un alignement de croix blanches',
@@ -304,6 +386,10 @@
         visual: null
       }
     ];
+    // Les epics marqués hidden: true sont conservés ici mais n'apparaissent pas sur le site
+    // Numérotation = ordre chronologique (PRJ-1 = le plus ancien). Affichage : « En cours » d'abord, puis « Livré », du plus récent au plus ancien
+    const EPICS = EPICS_ALL.filter((e) => !e.hidden).sort((a, b) =>
+      (a.status === 'progress' ? 0 : 1) - (b.status === 'progress' ? 0 : 1) || parseInt(b.key.slice(4), 10) - parseInt(a.key.slice(4), 10));
   
     /* Commentaires affichés dans les fiches des tickets et des epics, façon Jira.
        Clé = identifiant du ticket (SOU-101…) ou de l'epic (PRJ-1…).
@@ -330,32 +416,30 @@
       'SOU-304': ['Sprint', 'Agilité', 'Rituels', 'Definition of Done']
     };
     const SYNONYMES = {
-      'ds': ['design system'], 'po': ['product owner', 'backlog'], 'agile': ['sprint', 'rituels'], 'scrum': ['sprint', 'rituels'],
+      'ds': ['design system'], 'socianova': ['ogirys 360'], 'si-rp': ['si-rp'], 'sirp': ['si-rp'], 'si rp': ['si-rp'], 'po': ['product owner', 'backlog'], 'agile': ['sprint', 'rituels'], 'scrum': ['sprint', 'rituels'],
       'dod': ['definition of done'], 'a11y': ['accessibilité'], 'wcag': ['accessibilité'], 'regle': ['conformité'],
       'reglementaire': ['conformité'], 'psfp': ['conformité'], 'ui': ['design system', 'parcours'], 'data': ['données']
     };
-    // Raccourcis affichés sous le champ de recherche (dans cet ordre) : tes métiers les plus utilisés
-    const RACCOURCIS = ['Design System', 'Backlog', 'Roadmap', 'Discovery', 'Conformité', 'Parcours', 'Recette', 'Sprint', 'Accessibilité'];
   
     /* Page « Principes »
        PRINCIPLES : icon ('c-eye' | 'c-rule' | 'c-data' | 'c-target' …, voir le sprite), title, text,
-         proof (facultatif) : { kind: 'epic', ref: 'PRJ-5', fact } ou { kind: 'exp', ref: 'WeShareBonds', fact }
+         proof (facultatif) : { kind: 'epic', ref: 'PRJ-9', fact } ou { kind: 'exp', ref: 'WeShareBonds', fact }
          (ref = clé d'un epic, ou titre exact d'une expérience de la chronologie)
        RESULTS : les chiffres affichés sous les principes (n, l = libellé, src = d'où ça vient) */
     const PRINCIPLES = [
       { icon: 'c-eye', title: 'Comprendre avant de dessiner',
         text: 'Une règle complexe, un processus lourd, une donnée difficile à lire : je commence par ce qui se passe réellement.',
-        proof: { kind: 'epic', ref: 'PRJ-5', fact: 'Questionnaire en ligne, analyse des parcours et deux cibles définies avant la première maquette.' } },
+        proof: { kind: 'epic', ref: 'PRJ-9', fact: 'Questionnaire en ligne, analyse des parcours et deux cibles définies avant la première maquette.' } },
       { icon: 'c-rule', title: 'Rendre l’obligation lisible',
         text: 'Une contrainte réglementaire devient utile quand on sait quoi faire, dans quel ordre, et pourquoi.',
-        proof: { kind: 'exp', ref: 'WeShareBonds', fact: '80 % des parcours mis en conformité avec la nouvelle réglementation AMF.' } },
+        proof: { kind: 'exp', ref: 'WeShareBonds', fact: '80 % des parcours que j’ai pris en main mis en conformité avec la nouvelle réglementation AMF.' } },
       { icon: 'c-data', title: 'Décider avec la donnée',
         text: 'Comprendre comment elle circule pour savoir ce qu’elle permet de décider, et ce qu’elle ne permet pas.' }
     ];
     const RESULTS = [
-      { n: '4', l: 'Design Systems conçus, mis en place ou enrichis', src: 'Excellence.ma, Diramino.ma, WeShareBonds, SociaNova' },
-      { n: '100+', l: 'modules couverts par une V1 livrée en 3 mois', src: 'SociaNova' },
-      { n: '80 %', l: 'des parcours mis en conformité avec la nouvelle réglementation AMF', src: 'WeShareBonds' },
+      { n: '4', l: 'Design Systems conçus, mis en place ou enrichis', src: 'Excellence.ma, Diramino.ma, WeShareBonds, OGiRYS 360' },
+      { n: '100+', l: 'modules couverts par une V1 livrée en 3 mois', src: 'OGiRYS 360' },
+      { n: '80 %', l: 'des parcours que j’ai pris en main mis en conformité (nouvelle réglementation AMF)', src: 'WeShareBonds' },
       { n: '−30 %', l: 'de temps passé en réunions de planification', src: 'WeShareBonds' }
     ];
   
@@ -365,14 +449,18 @@
        labels (liste), why (pourquoi ça t'attire), bring (ce que tu y apporterais) */
     const NEXT = [
       { key: 'SOU-401', type: 'epic', prio: 'high', horizon: 'Prochain',
+        title: 'jobfit : une plateforme pour les candidats', labels: ['Recherche', 'Produit'],
+        why: "Chercher un emploi oblige souvent à s'exposer, sans transparence sur les salaires ni vue claire sur ses candidatures.",
+        bring: "Un benchmark déjà réalisé (Rekrute, Welcome to the Jungle, LinkedIn) et trois différenciants retenus : un mode discret, la transparence salariale et le suivi des candidatures." },
+      { key: 'SOU-402', type: 'epic', prio: 'high', horizon: 'Prochain',
         title: 'Un produit à fort enjeu réglementaire (exemple)', labels: ['Conformité', 'Produit'],
         why: "À compléter : ce qui t'attire dans ce type de sujet.",
         bring: "À compléter : ce que tu y apporterais, en une ou deux phrases." },
-      { key: 'SOU-402', type: 'story', prio: 'medium', horizon: 'Ensuite',
+      { key: 'SOU-403', type: 'story', prio: 'medium', horizon: 'Ensuite',
         title: 'Une équipe où le design pilote les décisions (exemple)', labels: ['Design', 'Équipe'],
         why: "À compléter : le type d'équipe et de culture que tu cherches à construire.",
         bring: "À compléter : ta façon de travailler avec le produit et la tech." },
-      { key: 'SOU-403', type: 'story', prio: 'medium', horizon: 'Plus tard',
+      { key: 'SOU-404', type: 'story', prio: 'medium', horizon: 'Plus tard',
         title: 'Des données transformées en parcours simples (exemple)', labels: ['Données', 'UX'],
         why: "À compléter : pourquoi la donnée t'intéresse.",
         bring: "À compléter : ce que tu apporterais pour la rendre lisible." }
@@ -394,6 +482,20 @@
   
     const icon = (name, cls = '') =>
       `<svg class="ico${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+    // Lien externe affiché dans le panneau Détails (Site, Prototype)
+    const shortUrl = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    const extLink = (url, off) => off
+      // Site qui n'est plus ma version : texte non cliquable, avec une infobulle au survol et au focus clavier
+      ? `<span class="ext off" tabindex="0" role="note" aria-label="${esc(shortUrl(url) + " : " + off)}">${esc(shortUrl(url))}<span class="tip" role="tooltip">${esc(off)}</span></span>`
+      : `<a class="ext" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(shortUrl(url))}${icon('link')}<span class="sr"> (s’ouvre dans un nouvel onglet)</span></a>`;
+    // Section « Liens » du panneau Détails : uniquement les liens (site, prototype), avec une flèche qui indique la redirection.
+    // Sans lien (projets professionnels, confidentiels ou non) : « Présenté en entretien ».
+    const linksMeta = (o) => {
+      const urls = [o.url, o.proto].filter(Boolean);
+      return { k: 'Liens', full: true, v: urls.length
+        ? `<ul class="m-links">${urls.map((u) => `<li>${extLink(u, u === o.url ? o.urlOff : '')}</li>`).join('')}</ul>`
+        : '<span class="m-soon">Présenté en entretien</span>' };
+    };
     const chips = (list) => list.map((l) => `<span class="chip">${esc(l)}</span>`).join('');
     const AVATAR = '<span class="avatar" aria-hidden="true">S</span>';
     const ASSIGNEE = { k: 'Assignée à', v: AVATAR + 'Souky' };
@@ -477,7 +579,7 @@
       window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   
-    // sections : [{ h: titre, p: texte, list: [puces], accent: true|false }]
+    // sections : [{ h: titre, p: texte, list: [puces], chips: [étiquettes], accent: true|false }]
     // meta     : [{ k: libellé, v: HTML déjà échappé, full: true|false }]
     // tabs     : [{ label, sections }] (facultatif) : onglets affichés SOUS `sections`
     // pinned   : { h, p } (facultatif) : bloc toujours visible en bas de la fiche, quel que soit l'onglet
@@ -509,9 +611,10 @@
         dr.cover.hidden = false;
       }
       dr.visual.innerHTML = visualHtml;
-      const sectionsHtml = (list) => list.filter((s) => s.p || (s.list && s.list.length)).map((s) =>
+      const sectionsHtml = (list) => list.filter((s) => s.p || (s.list && s.list.length) || (s.chips && s.chips.length)).map((s) =>
         `<section class="dr-sec${s.accent ? ' dr-example' : ''}"><h4>${esc(s.h)}</h4>` +
         (Array.isArray(s.p) ? s.p.map((x) => `<p>${esc(x)}</p>`).join('') : s.p ? `<p>${esc(s.p)}</p>` : '') +
+        (s.chips && s.chips.length ? `<div class="dr-chips">${chips(s.chips)}</div>` : '') +
         (s.list && s.list.length ? `<ul>${s.list.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : '') +
         '</section>'
       ).join('');
@@ -600,14 +703,13 @@
     function setOrdered(on) {
       hero.classList.toggle('is-ordered', on);
       orderBtn.hidden = on;
-      projectsLink.hidden = !on;
       contactLink.hidden = !on;   // « Me contacter » n'apparaît qu'en mode ordonné
       // Les lecteurs d'écran ne lisent que la face visible
       fronts.forEach((f) => f.setAttribute('aria-hidden', String(on)));
       backs.forEach((f) => f.setAttribute('aria-hidden', String(!on)));
     }
   
-    // Le bouton qu'on vient d'utiliser disparaît : le focus passe au suivant pour ne pas être perdu
+    // Le bouton qu'on vient d'utiliser disparaît : le focus passe à « Voir mes projets » pour ne pas être perdu
     orderBtn.addEventListener('click', () => { setOrdered(true); projectsLink.focus({ preventScroll: true }); });
   
     setOrdered(false);
@@ -688,7 +790,9 @@
     });
   
     function applyFilters(announce) {
-      const q = norm(search.value.trim());
+      // La recherche ne s'active qu'à partir de 3 caractères (sauf abréviation connue, ex. « po »)
+      const raw = norm(search.value.trim());
+      const q = raw.length >= 3 || SYNONYMES[raw] ? raw : '';
       // Chaque mot doit se retrouver dans le ticket (ou l'un de ses synonymes)
       const words = q.split(/\s+/).filter(Boolean);
       // Un mot de 1 ou 2 lettres (« po », « ds ») ne se cherche que comme mot entier, pour éviter les faux résultats
@@ -718,7 +822,6 @@
       });
       // Annonce aux lecteurs d'écran (role="status")
       status.textContent = announce ? `${shown} ticket${shown > 1 ? 's' : ''} affiché${shown > 1 ? 's' : ''}` + (q ? ` pour « ${search.value.trim()} »` : '') : '';
-      kwBtns.forEach((b) => b.setAttribute('aria-pressed', String(norm(b.dataset.kw) === q)));
     }
   
     // Ouverture / fermeture des listes
@@ -770,23 +873,14 @@
       applyFilters(true);
       search.focus();
     });
-    // Raccourcis : les mots-clés les plus fréquents dans les tickets, et la liste de suggestions du champ
-    const kwCount = new Map();
-    Object.entries(KEYWORDS).forEach(([k, list]) => { if (TICKETS.has(k)) list.forEach((w) => kwCount.set(w, (kwCount.get(w) || 0) + 1)); });
-    const kwSorted = [...kwCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr'));
-    $('bf-datalist').innerHTML = kwSorted.map(([w]) => `<option value="${esc(w)}">`).join('');
-    const kwBox = $('bf-kw');
-    kwBox.innerHTML = '<span class="fkw-label" aria-hidden="true">Mots-clés</span>' +
-      (RACCOURCIS.filter((w) => kwCount.has(w)).map((w) => [w, kwCount.get(w)])).slice(0, 10).map(([w, n]) => `<button type="button" data-kw="${esc(w)}" aria-pressed="false">${esc(w)}<i>${n}</i></button>`).join('');
-    kwBox.hidden = !kwSorted.length;
-    const kwBtns = [...kwBox.querySelectorAll('button')];
-    kwBox.addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      // un second clic sur le mot-clé actif retire la recherche
-      search.value = norm(search.value.trim()) === norm(b.dataset.kw) ? '' : b.dataset.kw;
-      applyFilters(true);
-    });
+    // Suggestions : n'apparaissent qu'à partir de 3 caractères, et seulement si un mot-clé correspond
+    const kwAll = [...new Set(Object.entries(KEYWORDS).filter(([k]) => TICKETS.has(k)).flatMap(([, l]) => l))].sort((a, b) => a.localeCompare(b, 'fr'));
+    const dl = $('bf-datalist');
+    function updateSuggestions() {
+      const v = norm(search.value.trim());
+      dl.innerHTML = v.length >= 3 ? kwAll.filter((w) => norm(w).includes(v) && norm(w) !== v).map((w) => `<option value="${esc(w)}">`).join('') : '';
+    }
+    search.addEventListener('input', updateSuggestions);
     applyFilters(false);
   
     function openTicket(key) {
@@ -960,15 +1054,18 @@
       function openItem(i) {
         const r = ROW_BY_ID[i.row];
         const meta = [
-          { k: 'Type', v: icon(r.icon) + r.type },
+          { k: 'Type', v: icon(r.icon) + (i.contract === 'Freelance' ? 'Freelance' : r.type) },
           { k: i.ms ? 'Date' : 'Période', v: i.when }
         ];
         if (i.role) meta.push({ k: 'Poste', v: esc(i.role) });
-        if (i.contract) meta.push({ k: 'Contrat', v: esc(i.contract) });
+        if (i.contract && i.contract !== 'Freelance') meta.push({ k: 'Contrat', v: esc(i.contract) });   // en freelance, le type suffit
         if (i.duration) meta.push({ k: 'Durée', v: esc(i.duration) + (i.approx ? ' (dates estimées)' : '') });
         if (i.place) meta.push({ k: 'Lieu', v: esc(i.place) });
-        if (i.url) meta.push({ k: 'Site', v: `<a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>` });
         if (i.skills && i.skills.length) meta.push({ k: 'Compétences', full: true, v: chips(i.skills) });
+        // Section « Liens » sous les compétences ; pas pour les formations, ni pour la barre Freelance (ses liens sont sur chaque mission)
+        if (i.row !== 'formation' && !i.tabs && (!i.ms || i.url || i.proto)) {
+          meta.push(linksMeta(i));
+        }
         const intro = i.ms ? 'Pourquoi ce jalon' : "Ce que j'y ai fait";
         // Deux casquettes renseignées : onglets sous le texte d'introduction, et le résultat
         // reste affiché en bas quel que soit l'onglet. Sinon : fiche simple.
@@ -983,7 +1080,8 @@
         openModal({
           keyHtml: `${icon(r.icon)}<b>${r.type}</b>`,
           title: i.role ? `${i.role} · ${i.title}` : i.title,
-          sections: [{ h: intro, p: i.desc, list: i.bullets }, ...(tabbed ? [] : [retiens])],
+          // Fiche simple avec description ET puces : le résumé d'abord, puis « Ce que j'y ai fait »
+          sections: [...(!tabbed && !i.ms && i.desc && i.bullets ? [{ h: 'Résumé', p: i.desc }, { h: intro, list: i.bullets }] : [{ h: intro, p: i.desc, list: i.bullets }]), ...(tabbed ? [] : [retiens])],
           tabs,
           pinned: tabbed ? retiens : null,
           cover: i.image ? {
@@ -1035,18 +1133,23 @@
         title: e.title,
         visualHtml: viz(e.visual),
         cover: e.image ? { src: e.image, alt: e.imageAlt || '', href: e.url, position: e.imagePosition } : null,
-        sections: [
+        sections: e.confidential
+          ? [{ h: 'Résumé', p: e.summary }, { h: 'Enjeux', chips: e.issues }, { h: 'Confidentialité', p: 'Projet confidentiel : les détails peuvent être partagés en entretien.' }]
+          : [
           { h: 'Contexte', p: e.context },
           { h: 'Enjeu', p: e.problem },
-          { h: 'Mon rôle', p: e.did },
-          { h: 'Résultat', p: Array.isArray(e.result) ? null : e.result, list: Array.isArray(e.result) ? e.result : null, accent: true }
+          { h: 'Mon rôle', p: Array.isArray(e.did) ? null : e.did, list: Array.isArray(e.did) ? e.did : null },
+          { h: 'Décision arbitrée', p: e.decision },
+          { h: 'Résultat', p: Array.isArray(e.result) ? null : e.result, list: Array.isArray(e.result) ? e.result : null, accent: true },
+          { h: 'Comment c’est mesuré', list: e.measure }
         ],
-        comments: { ref: e.key, title: e.title, items: COMMENTS[e.key] },
+        comments: e.confidential ? null : { ref: e.key, title: e.title, items: COMMENTS[e.key] },
         meta: [
-          { k: 'Statut', v: `<span class="lozenge ${e.status}">${STATUS[e.status]}</span>` },
-          { k: 'Rôle', v: esc(e.role) },
+          { k: 'Statut', v: `<span class="lozenge ${e.status}">${STATUS[e.status]}</span>${e.confidential ? ' <span class="lozenge conf">Confidentiel</span>' : ''}` },
+          { k: 'Rôle', v: Array.isArray(e.role) ? chips(e.role) : esc(e.role) },
           { k: 'Période', v: esc(e.period) },
           { k: 'Équipe', v: esc(e.team) },
+          ...(e.confidential ? [] : [linksMeta(e)]),
           ...(e.tickets.length ? [{ k: 'Tickets liés', full: true,
             v: e.tickets.map((k) => `<button class="rel" type="button" data-ticket="${esc(k)}">${ticketIcon(k)}<b>${esc(k)}</b><span>${esc(ticketTitle(k))}</span></button>`).join('') }] : [])
         ]
@@ -1061,11 +1164,12 @@
           <span class="e-key">${icon('epic', 'ty-epic')}${esc(e.key)}</span>
           <span class="e-main">
             <span class="e-title">${esc(e.title)}</span>
-            <span class="e-flow"><span class="sr">Avant : </span><span>${esc(e.before)}</span><span class="arrow" aria-hidden="true">→</span><span class="sr">Après : </span><span class="after">${esc(e.after)}</span></span>
+            ${e.confidential ? `<span class="e-flow"><span class="after">${esc(e.summary)}</span></span>` : `<span class="e-flow"><span class="sr">Avant : </span><span>${esc(e.before)}</span><span class="arrow" aria-hidden="true">→</span><span class="sr">Après : </span><span class="after">${esc(e.after)}</span></span>`}
             <span class="e-tickets">${e.tickets.map((k) => `<span class="chip">${ticketIcon(k)}${esc(k)}</span>`).join('')}</span>
           </span>
           <span class="e-side">
             <span class="lozenge ${e.status}">${STATUS[e.status]}</span>
+            ${e.confidential ? `<span class="lozenge conf">${icon('lock')}Confidentiel</span>` : ''}
             ${e.progress == null ? '' : `<span class="e-progress" role="img" aria-label="Avancement ${e.progress} %"><i style="--p:${e.progress}%"></i></span>
             <span class="e-pct">${e.progress} %</span>`}
           </span>
@@ -1172,7 +1276,8 @@
   
       root.innerHTML = PRINCIPLES.map((p, n) => {
         let proof = '';
-        if (p.proof) {
+        // Une preuve qui renvoie à un epic masqué (hidden) n'est pas affichée
+        if (p.proof && (p.proof.kind !== 'epic' || EPIC_BY_KEY.has(p.proof.ref))) {
           const ep = p.proof.kind === 'epic' ? EPIC_BY_KEY.get(p.proof.ref) : null;
           const head = ep
             ? `${icon('epic', 'ty-epic')}<b>${esc(ep.key)}</b><span>${esc(ep.title)}</span>`
@@ -1300,3 +1405,4 @@
       apply(root.dataset.theme === 'light' ? 'light' : 'dark');
     })();
   })();
+  
