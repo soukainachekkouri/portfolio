@@ -9,14 +9,75 @@
     'use strict';
   
     /* ==================================================================
+       0. Langue (français par défaut, anglais via js/en.js)
+          Ordre de choix : ?lang=en|fr dans l'adresse, puis le choix mémorisé, puis la langue du navigateur.
+       ================================================================== */
+    const pickLang = () => {
+      try {
+        const q = new URLSearchParams(location.search).get('lang');
+        if (q === 'en' || q === 'fr') { try { localStorage.setItem('lang', q); } catch (e) { /* ignoré */ } return q; }
+        const s = localStorage.getItem('lang');
+        if (s === 'en' || s === 'fr') return s;
+      } catch (e) { /* stockage indisponible */ }
+      return /^fr\b/i.test(navigator.language || 'fr') ? 'fr' : 'en';
+    };
+    const LANG = pickLang();
+    const EN_MODE = LANG === 'en' && Boolean(window.EN);
+    const LOCALE = EN_MODE ? 'en-GB' : 'fr-FR';
+    document.documentElement.lang = EN_MODE ? 'en' : 'fr';
+    const nk = (s) => String(s).replace(/\s+/g, ' ').trim();
+    const EN_UI = new Map(EN_MODE ? Object.entries(window.EN.ui).map(([k, v]) => [nk(k), v]) : []);
+    const EN_HTML = new Map(EN_MODE ? Object.entries(window.EN.html).map(([k, v]) => [nk(k), v]) : []);
+    // Texte français => texte anglais (inchangé en français ou si la traduction manque)
+    const tr = (s) => (EN_MODE && EN_UI.get(nk(s))) || s;
+    // Fusion « par position » : le contenu anglais ne contient que les textes, le reste reste celui du français
+    const merge = (base, over) => {
+      if (over === undefined || over === null) return base;
+      if (Array.isArray(base) && Array.isArray(over)) {
+        const out = base.map((b, i) => (i < over.length ? merge(b, over[i]) : b));
+        return out.concat(over.slice(base.length));
+      }
+      if (base && over && typeof base === 'object' && typeof over === 'object' && !Array.isArray(base)) {
+        const out = { ...base };
+        Object.keys(over).forEach((k) => { out[k] = merge(base[k], over[k]); });
+        return out;
+      }
+      return over;
+    };
+    // Traduit tout ce qui est déjà dans la page (textes, attributs, titres avec <em>)
+    function trDom(root) {
+      if (!EN_MODE || !root) return;
+      const ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'data-s'];
+      const INLINE = new Set(['EM', 'STRONG', 'B', 'I', 'BR']);
+      const els = root.nodeType === 1 ? [root, ...root.querySelectorAll('*')] : [...root.querySelectorAll('*')];
+      els.forEach((el) => {
+        if (['SCRIPT', 'STYLE', 'svg', 'use', 'path', 'circle', 'rect'].includes(el.tagName) || el.closest('svg')) return;
+        ATTRS.forEach((a) => { const v = el.getAttribute(a); if (v && EN_UI.has(nk(v))) el.setAttribute(a, EN_UI.get(nk(v))); });
+        if (el.tagName === 'META' && el.name === 'description' && EN_UI.has(nk(el.content))) el.content = EN_UI.get(nk(el.content));
+        if (!el.children.length) {
+          const k = nk(el.textContent);
+          if (EN_UI.has(k)) el.textContent = EN_UI.get(k);
+        } else if ([...el.children].every((c) => INLINE.has(c.tagName)) && EN_HTML.has(nk(el.innerHTML))) {
+          el.innerHTML = EN_HTML.get(nk(el.innerHTML));
+        } else {
+          el.childNodes.forEach((n) => {
+            if (n.nodeType !== 3) return;
+            const k = nk(n.nodeValue);
+            if (k && EN_UI.has(k)) n.nodeValue = n.nodeValue.match(/^\s*/)[0] + EN_UI.get(k) + n.nodeValue.match(/\s*$/)[0];
+          });
+        }
+      });
+    }
+  
+    /* ==================================================================
        1. CONTENU — À REMPLACER PAR TES VRAIES INFOS
        ================================================================== */
   
     // Tickets de la section 02 (le titre, les libellés et le type sont dans le HTML du board)
-    const DETAILS = {
+    let DETAILS = {
       'SOU-101': {
         desc: "Une obligation est rarement formulée comme un besoin produit. Je la reformule en objectifs, en cas d'usage et en critères d'acceptation que l'équipe peut réellement livrer.",
-        example: "WeShareBonds : un an pour distinguer les parcours des clients avertis et non avertis."
+        example: "WeShareBonds : 10 mois pour rendre toute la plateforme conforme, avec des parcours distincts pour les investisseurs avertis et non avertis."
       },
       'SOU-102': {
         desc: "Trois attentes différentes donnent souvent trois produits. Je mets les attentes à plat, je tranche avec les décideurs et je garde une phrase d'objectif que tout le monde peut répéter."
@@ -27,7 +88,7 @@
       },
       'SOU-201': {
         desc: "Quand deux publics ont des règles différentes, je dessine leurs parcours l'un à côté de l'autre pour voir exactement où ils divergent, et pourquoi.",
-        example: "Clients avertis et non avertis : ce que la règle impose d'un côté, ce qui relève d'un choix d'interface de l'autre."
+        example: "Investisseurs avertis et non avertis : ce que la règle impose d'un côté, ce qui relève d'un choix d'interface de l'autre."
       },
       'SOU-202': {
         desc: "Une contrainte devient utile quand l'utilisateur sait quoi faire, dans quel ordre et pourquoi. Je réécris le texte jusqu'à ce qu'il tienne en une phrase."
@@ -49,7 +110,7 @@
       },
       'SOU-304': {
         desc: "Je structure les rituels produit et je formalise une Definition of Done partagée avec l'équipe.",
-        example: "WeShareBonds : 30 % de temps de réunion de planification en moins et une Definition of Done formalisée."
+        example: "WeShareBonds : reprise de la DoD et de la DoR, sprints avec objectifs, refinement ramené d’une journée et demie à 2 heures par semaine : 30 % de temps de réunion de planification en moins."
       },
       'SOU-303': {
         desc: "Je pose les deux options côte à côte avec leurs risques et ce qu'elles coûtent, puis je fais trancher et je fige le périmètre."
@@ -57,7 +118,7 @@
     };
   
     // Les trois lignes de la chronologie
-    const ROWS = [
+    let ROWS = [
       { id: 'formation', label: 'Formation',     icon: 'cap',   type: 'Formation' },
       { id: 'exp',       label: 'Expérience',    icon: 'brief', type: 'Expérience' },
       { id: 'perso',     label: 'Projets perso', icon: 'ms',    type: 'Jalon' }
@@ -74,7 +135,7 @@
        url (lien du projet), image (chemin d’une capture d’écran, affichée au-dessus du titre), imageAlt, desc, highlights (points clés), designer / owner (missions par casquette : crée les onglets
        « Product Designer » et « Product Owner »), tabs (onglets libres : [{ label, sections }]),
        example (résultat clé), skills (liste) */
-    const TIMELINE = [
+    let TIMELINE = [
       { row: 'formation', title: 'Commerce & Marketing', place: 'ESG · Montpellier',
         start: '2017-09', end: '2018-06', done: true,
         desc: 'Licence en Commerce & Marketing à l’ESG, à Montpellier.' },
@@ -87,37 +148,14 @@
   
       { row: 'exp', title: 'Freelance', role: 'Product Designer', contract: 'Freelance',
         start: '2021-07', end: 'now',
-        desc: 'Missions de product designer en freelance, depuis juillet 2021.',
-        tabs: [
-          { label: 'Excellence.ma', sections: [
-            { h: 'Résumé', p: 'Une plateforme de retail à refondre entièrement. En environ 8 mois, j’ai conçu et livré son nouveau parcours en deux lots, selon une logique de lean thinking (chercher, designer, tester, itérer), avec un Design System et des e-mails fonctionnels pour garder une expérience cohérente de bout en bout.' },
-            { h: "Ce que j'ai fait", list: [
-              'Conception et livraison du parcours utilisateur en 2 lots dans une logique de lean thinking : rechercher, designer, tester, itérer',
-              'Conception et livraison du Design System',
-              'Product Backlog (construction et priorisation)',
-              'Suivi des développements et maintien de la Roadmap',
-              'Élaboration et intégration des mails fonctionnels'
-            ] }
-          ] },
-          { label: 'Diramino.ma', sections: [
-            { h: 'Résumé', p: 'Une plateforme pour aider les jeunes Marocains à gagner en indépendance financière, à repenser de bout en bout. En environ 10 mois, j’ai piloté sa refonte : des parcours conçus en deux lots, testés et améliorés au fil de l’eau, et un Design System pour que l’ensemble reste cohérent.' },
-            { h: "Ce que j'ai fait", list: [
-              'Pilotage de la refonte complète de la plateforme d’aide à l’indépendance financière',
-              'Conception et livraison des parcours utilisateurs en deux lots, dans une démarche Lean (recherche, conception, tests et itérations)',
-              'Mise en place et livraison d’un Design System dédié à la plateforme',
-              'Construction et priorisation du Product Backlog',
-              'Suivi des développements et contribution au maintien de la roadmap produit'
-            ] }
-          ] },
-          { label: 'Autres projets', sections: [
-            { h: 'Design & Produit', list: [
-              'Conception de landing pages pour différents clients (B2B et B2C)',
-              'Refonte graphique d’un dashboard pour une plateforme SaaS B2B',
-              'Intégration et amélioration continue d’un Design System pour une agence digitale',
-              'Conception et intégration de newsletters pour le compte d’une agence digitale'
-            ] }
-          ] }
+        desc: 'Missions de product designer en freelance, depuis juillet 2021. Diramino.ma et Excellence.ma ont leur propre jalon sur la barre et leur propre projet.',
+        bullets: [
+          'Conception de landing pages pour différents clients (B2B et B2C)',
+          'Refonte graphique d’un dashboard pour une plateforme SaaS B2B',
+          'Intégration et amélioration continue d’un Design System pour une agence digitale',
+          'Conception et intégration de newsletters pour le compte d’une agence digitale'
         ],
+        noLinks: true,
         skills: ['Design System', 'Lean', 'Product Backlog', 'Roadmap', 'Landing pages', 'Emails / newsletters'] },
       { row: 'exp', title: 'Diramino.ma', url: 'https://diramino.ma', urlOff: 'Le site en ligne n’est plus ma version : elle a été remplacée par celle du designer que l’équipe a intégré en interne.', parent: 'Freelance', role: 'Product Designer', contract: 'Freelance', duration: '10 mois', approx: true,
         start: '2021-07', end: '2022-04',
@@ -143,24 +181,26 @@
         skills: ['Design System', 'Lean', 'Product Backlog', 'Roadmap', 'Emails fonctionnels'] },
       { row: 'exp', title: 'WeShareBonds', role: 'Product Designer & Product Owner', contract: 'CDI', place: 'Paris',
         start: '2022-12', end: '2024-02',
-        desc: 'Plateforme de financement participatif agréée PSFP par l’AMF, proposant trois catégories d’investissements immobiliers.',
+        desc: 'Plateforme de financement participatif agréée PSFP par l’AMF : 10 mois pour la rendre conforme, sinon l’agrément était perdu.',
         highlights: [
-          'Pilotage de la conception et de la livraison de la V1 de la plateforme sur un cycle de 10 mois'
+          'Enjeu : 10 mois pour rendre la plateforme conforme, sous peine de perdre l’agrément',
+          'Méthode : cadre agile repris dès la première semaine (DoD, DoR, sprints avec objectifs)',
+          'Livraison : V1 à V1.3 en trois itérations, puis 2 mois d’itération supplémentaires'
         ],
         designer: [
-          'Conception et amélioration continue des parcours utilisateurs clés (inscription, investissement, profil)',
-          'Mise en conformité de 80 % des parcours que j’ai pris en main, avec la nouvelle réglementation AMF',
-          'Mise en place, intégration et évolution continue du Design System'
+          'Design System complété : tous les composants qui manquaient, à partir d’un template existant',
+          'Parcours d’inscription et d’investissement différenciés entre investisseurs avertis et non avertis, avec leurs alertes',
+          'Suivi du portefeuille d’investissement selon le profil, avec maquettes et prototypes'
         ],
         owner: [
-          'Définition des spécifications fonctionnelles et rédaction des tickets',
-          'Construction, priorisation et pilotage du Product Backlog',
-          'Contribution à la définition et au maintien de la roadmap produit',
-          'Animation des ateliers de cadrage, de refinement et coordination produit / tech',
-          'Suivi des développements, de la recette fonctionnelle et de la validation graphique',
-          'Mise en œuvre de pratiques agiles et structuration des rituels produit, conduisant à une réduction de 30 % de la durée des réunions de planification et à la formalisation de la Definition of Done (DoD)'
+          'Spécification des tickets et animation des ateliers de cadrage et de refinement',
+          'Reprise de la Definition of Done et de la Definition of Ready pour des tickets plus simples',
+          'Réintroduction des sprints avec objectifs, rétrospectives et plans d’action',
+          'Refinement ramené d’une journée et demie à 2 heures par semaine au bout de 2 sprints : 30 % de temps de réunion de planification en moins',
+          'Roadmap, priorisation du Product Backlog et coordination produit / tech',
+          'Suivi des développements, recette fonctionnelle et validation graphique'
         ],
-        example: '80 % des parcours que j’ai pris en main mis en conformité avec la nouvelle réglementation AMF, et 30 % de temps de réunions de planification en moins.',
+        example: 'Plateforme entièrement conforme en 10 mois, et 30 % de temps de réunion de planification en moins.',
         skills: ['Conformité AMF', 'Design System', 'Product Backlog', 'Roadmap', 'Agilité'] },
       { row: 'exp', title: 'SociaNova', role: 'Product Designer & Product Owner', contract: 'CDI', place: 'Paris',
         start: '2024-05', end: '2026-06',
@@ -210,7 +250,7 @@
        visual   : null, ou un visuel dans la modale :
           { type:'parcours', caption, lanes:[{label, steps:[{t, diff?}]}] }
           { type:'frise',    caption, items:[{l, w}] } */
-    const EPICS_ALL = [
+    let EPICS_ALL = [
       {
         key: 'PRJ-4', title: 'OGiRYS 360',
         status: 'done', progress: 100,
@@ -220,12 +260,8 @@
         team: '1 Product Designer & Product Owner, 3 PO dont 1 expert métier, 4 développeurs fullstack, 1 QA',
         tickets: ['SOU-204', 'SOU-302'],
         context: 'OGiRYS 360, édité par SociaNova, est un logiciel SaaS médico-social qui évolue dans un environnement réglementé. La solution existante reposait sur des usages anciens et proposait plusieurs façons d’effectuer une même action.',
-        problem: [
-          'L’information était difficile à retrouver et certains parcours multipliaient les étapes pour réaliser une même action.',
-          'Je devais contribuer à rendre l’expérience plus lisible et cohérente tout en livrant une V1 fonctionnelle en trois mois.',
-          'Le périmètre devait être priorisé : une cinquantaine de modules peu utilisés ont été volontairement laissés de côté.'
-        ],
-        did: 'J’ai assuré le rôle de Product Designer & Product Owner, en prenant la responsabilité du design et en accompagnant les trois PO sur leurs parcours, leurs spécifications et leurs maquettes. Avec les quatre développeurs fullstack et la QA, nous avons cadré le périmètre de la V1. Nous avons prévu un MVP du tableau de bord et de la recherche intelligente pour pouvoir itérer. J’ai également enrichi le Design System existant et accompagné son adoption par les équipes produit et développement.',
+        problem: 'L’information était difficile à retrouver et les parcours multipliaient les étapes pour une même action. Il fallait rendre l’expérience plus lisible et livrer une V1 fonctionnelle en trois mois, donc prioriser : une cinquantaine de modules peu utilisés ont été volontairement laissés de côté.',
+        did: 'Product Designer & Product Owner : je portais le design et j’accompagnais les trois PO sur leurs parcours, spécifications et maquettes. Avec les développeurs fullstack et la QA, nous avons cadré la V1, puis un MVP du tableau de bord et de la recherche intelligente pour pouvoir itérer. J’ai aussi enrichi le Design System existant.',
         result: [
           'V1 fonctionnelle livrée en février 2025, en 3 mois, sur un périmètre de plus de 100 modules, puis amélioration continue et évolution du produit.',
           'Design System enrichi, avec environ 60 composants.',
@@ -246,29 +282,36 @@
       {
         key: 'PRJ-2', title: 'WeShareBonds',
         status: 'done', progress: 100,
-        before: 'Un projet en retard de 18 mois sur sa roadmap, à mettre en conformité', after: 'Une V1 conforme livrée : 80 % des parcours pris en main mis en conformité',
-        role: ['Product Designer', 'Product Owner'], period: 'Déc. 2022 – févr. 2024', team: 'À renseigner',
-        tickets: ['SOU-101', 'SOU-201', 'SOU-304'],
-        context: "WeShareBonds est une plateforme de financement participatif agréée PSFP par l’AMF (n° FP-2023-6), proposant trois catégories d’investissements immobiliers : crowdfunding immobilier, transaction immobilière et immobilier fractionné.",
+        before: 'Une plateforme non conforme, avec 10 mois pour sauver l’agrément', after: 'Toute la plateforme conforme et livrée en 10 mois, puis itérée',
+        role: ['Product Designer', 'Product Owner'], period: 'Déc. 2022 – févr. 2024', team: '4 développeurs (1 front, 3 fullstack) et 1 lead dev / CTO',
+        tickets: ['SOU-101', 'SOU-201', 'SOU-304', 'SOU-204'],
+        context: "WeShareBonds est une plateforme de financement participatif agréée PSFP par l’AMF (n° FP-2023-6) : crowdfunding immobilier, transaction immobilière et immobilier fractionné. Le projet repartait d’un template, d’un Design System posé et d’écrans isolés (calcul et affichage d’un investissement), sans parcours conforme.",
         problem: [
-          "Mettre la plateforme en conformité avec le nouveau cadre réglementaire européen avant l’échéance d’agrément PSFP, tout en repensant les parcours utilisateurs sur les plans graphique et technique.",
-          "Un enjeu majeur consistait à différencier les investisseurs avertis et non avertis, en intégrant les obligations d’information et d’alerte propres à chaque profil.",
-          "À mon arrivée en 2022, le projet accusait déjà 18 mois de retard sur la roadmap initiale. Je disposais d’un an pour remettre le projet sur les rails et piloter la livraison d’une première version conforme."
+          "Après un an, il restait 10 mois pour mettre la plateforme en conformité avec le nouveau cadre réglementaire européen. Sans cela, l’agrément PSFP était perdu et l’activité d’investissement participatif s’arrêtait.",
+          "Il fallait comprendre ce que « conformité » changeait concrètement, et différencier les investisseurs avertis et non avertis, avec des obligations d’information et d’alerte propres à chaque profil.",
+          "Les cérémonies agiles n’étaient plus en place et les tickets étaient lourds à traiter, pour une équipe de quatre développeurs et un lead dev."
         ],
-        did: "J’ai piloté la conception et la livraison de la V1 en assurant un double rôle de Product Designer et Product Owner. De la refonte des parcours à la coordination des développements, j’ai contribué à structurer le produit, organiser les priorités et accompagner l’équipe jusqu’à la livraison.",
+        did: [
+          "Product Designer & Product Owner. Dès la première semaine : un premier refinement d’une journée et demie, avec 6 à 7 tickets passés en revue.",
+          "Cadre agile : reprise de la Definition of Done et de la Definition of Ready pour des tickets plus simples ; sprints avec objectifs, rétrospectives et plans d’action.",
+          "Design : Design System complété, parcours d’inscription et d’investissement différenciés (averti ou non averti, avec leurs alertes), suivi du portefeuille, prototypes.",
+          "Spécification des tickets et animation des ateliers."
+        ],
         result: [
-          '80 % des parcours que j’ai pris en main mis en conformité avec les nouvelles exigences réglementaires.',
-          '30 % de temps de réunion de planification en moins grâce à la structuration des rituels.',
-          '1 Definition of Done formalisée et partagée avec l’équipe.'
+          'Toute la plateforme conforme, livrée en 10 mois : inscription et investissement différenciés entre investisseurs avertis et non avertis, puis suivi du portefeuille.',
+          'V1 à V1.3 en 3 itérations, puis 2 mois d’itération supplémentaires.',
+          'Refinement ramené d’une journée et demie (première semaine) à 2 heures par semaine au bout de 2 sprints : 30 % de temps de réunion de planification en moins, et des sprints avec objectifs et une charge cohérente avec le nombre de développeurs.',
+          'Definition of Done et Definition of Ready reprises et partagées avec l’équipe.'
         ],
-        decision: 'Différencier les parcours selon le profil de l’investisseur, averti ou non averti, pour que chacun reçoive les obligations d’information et d’alerte qui le concernent.',
+        decision: 'Reprendre le cadre agile dès la première semaine (Definition of Done, Definition of Ready, sprints avec objectifs) avant de produire, pour que quatre développeurs tiennent le délai de 10 mois.',
         measure: [
-          '« 80 % » : la part des parcours que j’ai pris en main qui ont été mis en conformité avec la nouvelle réglementation AMF.',
-          '« 18 mois de retard » : l’écart constaté à mon arrivée, en 2022, sur la roadmap initiale.'
+          '« 10 mois » : le délai restant avant la perte de l’agrément, tenu pour toute la plateforme.',
+          '« 30 % » : le temps de réunion de planification en moins, après le passage d’un refinement d’une journée et demie à 2 heures par semaine.',
+          '« V1 à V1.3 » : trois itérations livrées sur la plateforme conforme.'
         ],
         visual: {
-          type: 'frise', caption: 'Du constat à la conformité',
-          items: [{ l: 'Constat', w: '18 mois de retard' }, { l: 'Mise en conformité', w: '80 % des parcours pris en main' }, { l: 'Rituels', w: '−30 % de réunions de planification' }]
+          type: 'frise', caption: 'De l’arrivée à la plateforme conforme',
+          items: [{ l: 'Arrivée', w: '10 mois pour la conformité' }, { l: 'Cadre agile', w: 'DoD, DoR, sprints' }, { l: 'Plateforme conforme', w: 'V1 à V1.3 · 10 mois' }, { l: 'Itération', w: '+ 2 mois' }]
         }
       },
       {
@@ -302,7 +345,7 @@
         before: 'À renseigner', after: 'À renseigner',
         role: ['PM'], period: 'À renseigner', team: 'À renseigner',
         tickets: [],
-        summary: "Outil de négociation. À compléter : en une ou deux phrases, à quoi il sert et pour qui.",
+        summary: "Outil de négociation.",
         visual: null
       },
       {
@@ -353,7 +396,7 @@
         context: "Projet personnel lancé avec un ami, lui aussi product designer. Evendear permet d’écrire des lettres, seul ou à plusieurs, qui s’ouvrent le jour J ou le jour où on en a besoin.",
         problem: "À compléter : le besoin de départ, à qui s’adresse le produit et ce qui existait déjà.",
         did: "À compléter : ton rôle, les choix de produit et de design, le périmètre du MVP.",
-        result: "Le MVP est en ligne depuis le 17 novembre 2026. À compléter : premiers retours et prochaines étapes.",
+        result: "Le MVP est en ligne depuis le 17 novembre 2026.",
         visual: null
       },
       {
@@ -387,22 +430,18 @@
       }
     ];
     // Les epics marqués hidden: true sont conservés ici mais n'apparaissent pas sur le site
-    // Numérotation = ordre chronologique (PRJ-1 = le plus ancien). Affichage : « En cours » d'abord, puis « Livré », du plus récent au plus ancien
-    const EPICS = EPICS_ALL.filter((e) => !e.hidden).sort((a, b) =>
-      (a.status === 'progress' ? 0 : 1) - (b.status === 'progress' ? 0 : 1) || parseInt(b.key.slice(4), 10) - parseInt(a.key.slice(4), 10));
-  
     /* Commentaires affichés dans les fiches des tickets et des epics, façon Jira.
        Clé = identifiant du ticket (SOU-101…) ou de l'epic (PRJ-1…).
        Chaque commentaire : { author, role, date: 'AAAA-MM-JJ', text }
        Exemple : 'PRJ-1': [{ author: 'Prénom Nom', role: 'CPO, SociaNova', date: '2024-02-15', text: '…' }]
        (idéal pour une recommandation d'un collègue ou d'un manager, avec son accord)
        Sans commentaire, la fiche affiche « Aucun commentaire » et le champ pour en écrire un. */
-    const COMMENTS = {};
+    let COMMENTS = {};
   
     /* Mots-clés des tickets : tes métiers les plus utilisés.
        Ils sont retrouvés par la recherche du Board, listés en raccourcis sous le champ, et affichés dans la fiche du ticket.
        SYNONYMES : ce que l'on peut taper pour retrouver un mot-clé (ex. « po » trouve les tickets « backlog »). */
-    const KEYWORDS = {
+    let KEYWORDS = {
       'SOU-101': ['Conformité', 'AMF', 'Périmètre', 'User stories'],
       'SOU-102': ['Discovery', 'Ateliers', 'Cadrage', 'Parties prenantes'],
       'SOU-103': ['Discovery', 'Benchmark', 'Recherche'],
@@ -415,7 +454,7 @@
       'SOU-303': ['MVP', 'Arbitrage', 'Roadmap', 'Périmètre'],
       'SOU-304': ['Sprint', 'Agilité', 'Rituels', 'Definition of Done']
     };
-    const SYNONYMES = {
+    let SYNONYMES = {
       'ds': ['design system'], 'socianova': ['ogirys 360'], 'si-rp': ['si-rp'], 'sirp': ['si-rp'], 'si rp': ['si-rp'], 'po': ['product owner', 'backlog'], 'agile': ['sprint', 'rituels'], 'scrum': ['sprint', 'rituels'],
       'dod': ['definition of done'], 'a11y': ['accessibilité'], 'wcag': ['accessibilité'], 'regle': ['conformité'],
       'reglementaire': ['conformité'], 'psfp': ['conformité'], 'ui': ['design system', 'parcours'], 'data': ['données']
@@ -425,45 +464,32 @@
        PRINCIPLES : icon ('c-eye' | 'c-rule' | 'c-data' | 'c-target' …, voir le sprite), title, text,
          proof (facultatif) : { kind: 'epic', ref: 'PRJ-9', fact } ou { kind: 'exp', ref: 'WeShareBonds', fact }
          (ref = clé d'un epic, ou titre exact d'une expérience de la chronologie)
-       RESULTS : les chiffres affichés sous les principes (n, l = libellé, src = d'où ça vient) */
-    const PRINCIPLES = [
+       Chaque principe a une preuve : un epic (PRJ-x), une expérience de la chronologie ou un ticket du Board (SOU-xxx). */
+    let PRINCIPLES = [
       { icon: 'c-eye', title: 'Comprendre avant de dessiner',
-        text: 'Une règle complexe, un processus lourd, une donnée difficile à lire : je commence par ce qui se passe réellement.',
-        proof: { kind: 'epic', ref: 'PRJ-9', fact: 'Questionnaire en ligne, analyse des parcours et deux cibles définies avant la première maquette.' } },
+        text: 'Je regarde ce qui existe et ce que les gens font vraiment avant la première maquette.',
+        proof: { kind: 'ticket', ref: 'SOU-103', fact: 'Benchmark de Rekrute, Welcome to the Jungle et LinkedIn avant de dessiner (jobfit).' } },
       { icon: 'c-rule', title: 'Rendre l’obligation lisible',
         text: 'Une contrainte réglementaire devient utile quand on sait quoi faire, dans quel ordre, et pourquoi.',
-        proof: { kind: 'exp', ref: 'WeShareBonds', fact: '80 % des parcours que j’ai pris en main mis en conformité avec la nouvelle réglementation AMF.' } },
+        proof: { kind: 'exp', ref: 'WeShareBonds', fact: 'Inscription et investissement différenciés entre investisseurs avertis et non avertis, alertes comprises, sur une plateforme entièrement conforme en 10 mois.' } },
       { icon: 'c-data', title: 'Décider avec la donnée',
-        text: 'Comprendre comment elle circule pour savoir ce qu’elle permet de décider, et ce qu’elle ne permet pas.' }
-    ];
-    const RESULTS = [
-      { n: '4', l: 'Design Systems conçus, mis en place ou enrichis', src: 'Excellence.ma, Diramino.ma, WeShareBonds, OGiRYS 360' },
-      { n: '100+', l: 'modules couverts par une V1 livrée en 3 mois', src: 'OGiRYS 360' },
-      { n: '80 %', l: 'des parcours que j’ai pris en main mis en conformité (nouvelle réglementation AMF)', src: 'WeShareBonds' },
-      { n: '−30 %', l: 'de temps passé en réunions de planification', src: 'WeShareBonds' }
+        text: 'Je regarde comment la donnée circule pour savoir ce qu’elle permet de décider.',
+        proof: { kind: 'epic', ref: 'PRJ-4', fact: 'Une cinquantaine de modules peu utilisés écartés pour livrer la V1 en 3 mois.' } }
     ];
   
     /* Ce qui m'attend
        key, type ('epic' | 'story'), prio ('high' | 'medium'),
        horizon ('Prochain' | 'Ensuite' | 'Plus tard'), title,
        labels (liste), why (pourquoi ça t'attire), bring (ce que tu y apporterais) */
-    const NEXT = [
+    let NEXT = [
       { key: 'SOU-401', type: 'epic', prio: 'high', horizon: 'Prochain',
         title: 'jobfit : une plateforme pour les candidats', labels: ['Recherche', 'Produit'],
         why: "Chercher un emploi oblige souvent à s'exposer, sans transparence sur les salaires ni vue claire sur ses candidatures.",
         bring: "Un benchmark déjà réalisé (Rekrute, Welcome to the Jungle, LinkedIn) et trois différenciants retenus : un mode discret, la transparence salariale et le suivi des candidatures." },
       { key: 'SOU-402', type: 'epic', prio: 'high', horizon: 'Prochain',
-        title: 'Un produit à fort enjeu réglementaire (exemple)', labels: ['Conformité', 'Produit'],
-        why: "À compléter : ce qui t'attire dans ce type de sujet.",
-        bring: "À compléter : ce que tu y apporterais, en une ou deux phrases." },
-      { key: 'SOU-403', type: 'story', prio: 'medium', horizon: 'Ensuite',
-        title: 'Une équipe où le design pilote les décisions (exemple)', labels: ['Design', 'Équipe'],
-        why: "À compléter : le type d'équipe et de culture que tu cherches à construire.",
-        bring: "À compléter : ta façon de travailler avec le produit et la tech." },
-      { key: 'SOU-404', type: 'story', prio: 'medium', horizon: 'Plus tard',
-        title: 'Des données transformées en parcours simples (exemple)', labels: ['Données', 'UX'],
-        why: "À compléter : pourquoi la donnée t'intéresse.",
-        bring: "À compléter : ce que tu apporterais pour la rendre lisible." }
+        title: 'Un produit complexe et réglementé', labels: ['Conformité', 'Produit'],
+        why: "J'aime les produits où la règle impose beaucoup et où l'usager doit pourtant comprendre : WeShareBonds (AMF) et OGiRYS 360 (médico-social).",
+        bring: "Cadrer le périmètre, rendre les parcours lisibles et livrer vite : une V1 en 3 mois sur plus de 100 modules chez OGiRYS 360." }
     ];
   
     const CONTACT = {
@@ -472,10 +498,29 @@
       cv: '#'                                                // ← lien vers ton CV (PDF)
     };
   
+    /* Version anglaise : le contenu de js/en.js remplace les textes français (par position), puis la page déjà écrite est traduite */
+    if (EN_MODE) {
+      const C = window.EN.content;
+      DETAILS = merge(DETAILS, C.DETAILS);
+      ROWS = merge(ROWS, C.ROWS);
+      TIMELINE = merge(TIMELINE, C.TIMELINE);
+      EPICS_ALL = merge(EPICS_ALL, C.EPICS_ALL);
+      PRINCIPLES = merge(PRINCIPLES, C.PRINCIPLES);
+      NEXT = merge(NEXT, C.NEXT);
+      if (C.KEYWORDS) KEYWORDS = C.KEYWORDS;
+      if (C.SYNONYMES) SYNONYMES = C.SYNONYMES;
+    }
+    // Numérotation = ordre chronologique (PRJ-1 = le plus ancien). Affichage : « En cours » d'abord, puis « Livré », du plus récent au plus ancien
+    const EPICS = EPICS_ALL.filter((e) => !e.hidden).sort((a, b) =>
+      (a.status === 'progress' ? 0 : 1) - (b.status === 'progress' ? 0 : 1) || parseInt(b.key.slice(4), 10) - parseInt(a.key.slice(4), 10));
+  
+  
     /* ==================================================================
        2. Utilitaires partagés
        ================================================================== */
     const $ = (id) => document.getElementById(id);
+  
+    trDom(document.documentElement);   // le HTML statique passe en anglais avant que le script ne le lise
   
     const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
@@ -498,12 +543,10 @@
     };
     const chips = (list) => list.map((l) => `<span class="chip">${esc(l)}</span>`).join('');
     const AVATAR = '<span class="avatar" aria-hidden="true">S</span>';
-    const ASSIGNEE = { k: 'Assignée à', v: AVATAR + 'Souky' };
   
-    const TYPES = { story: 'Story', task: 'Tâche', epic: 'Epic' };
+    const TYPES = { story: 'Story', task: tr('Tâche'), epic: 'Epic' };
     const PRIOS = { high: 'Haute', medium: 'Moyenne' };
-    const STATUS = { done: 'Livré', progress: 'En cours' };
-    const prioMeta = (prio) => ({ k: 'Priorité', v: icon(prio, 'prio-' + prio) + PRIOS[prio] });
+    const STATUS = { done: tr('Livré'), progress: tr('En cours') };
   
     /* ==================================================================
        3. Modale partagée (tickets, chronologie, projets, backlog)
@@ -516,9 +559,9 @@
     };
   
     // ----- Commentaires façon Jira -----
-    const dayFmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    const dayFmt = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
     const initials = (name) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
-    const NOTE_DEFAULT = 'S’ouvre dans ta messagerie.';
+    const NOTE_DEFAULT = tr('S’ouvre dans ta messagerie.');
   
     function renderComments(c) {
       if (!c) { dr.comments.hidden = true; dr.comments.innerHTML = ''; return; }
@@ -537,7 +580,7 @@
         <form class="cm-form" data-ref="${esc(c.ref)}" data-title="${esc(c.title)}">
           <span class="avatar" aria-hidden="true">${icon('mail')}</span>
           <div class="cm-field">
-            <label class="sr" for="cm-input">Ajouter un commentaire sur ${esc(c.ref)}</label>
+            <label class="sr" for="cm-input">${tr('Ajouter un commentaire sur')} ${esc(c.ref)}</label>
             <textarea id="cm-input" rows="1" placeholder="Ajouter un commentaire…"></textarea>
             <div class="cm-actions" hidden>
               <button class="btn primary" type="submit">Envoyer</button>
@@ -573,9 +616,9 @@
       const text = ta.value.trim();
       if (!text) { ta.focus(); return; }
       const { ref, title } = form.dataset;
-      form.querySelector('.cm-note').textContent = `Ta messagerie va s’ouvrir. Sinon, écris-moi à ${CONTACT.email}.`;
-      const subject = `[Commentaire] ${ref} · ${title}`;
-      const body = `${text}\r\n\r\n— À propos de : ${ref} · ${title}`;
+      form.querySelector('.cm-note').textContent = `${tr('Ta messagerie va s’ouvrir. Sinon, écris-moi à')} ${CONTACT.email}.`;
+      const subject = `[${tr('Commentaire')}] ${ref} · ${title}`;
+      const body = `${text}\r\n\r\n— ${tr('À propos de :')} ${ref} · ${title}`;
       window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   
@@ -611,7 +654,7 @@
         dr.cover.hidden = false;
       }
       dr.visual.innerHTML = visualHtml;
-      const sectionsHtml = (list) => list.filter((s) => s.p || (s.list && s.list.length) || (s.chips && s.chips.length)).map((s) =>
+      const sectionsHtml = (list) => list.filter((s) => !(typeof s.p === 'string' && /^À compléter/.test(s.p))).filter((s) => s.p || (s.list && s.list.length) || (s.chips && s.chips.length)).map((s) =>
         `<section class="dr-sec${s.accent ? ' dr-example' : ''}"><h4>${esc(s.h)}</h4>` +
         (Array.isArray(s.p) ? s.p.map((x) => `<p>${esc(x)}</p>`).join('') : s.p ? `<p>${esc(s.p)}</p>` : '') +
         (s.chips && s.chips.length ? `<div class="dr-chips">${chips(s.chips)}</div>` : '') +
@@ -640,6 +683,7 @@
         const c = m.full ? ' class="full"' : '';
         return `<dt${c}>${m.k}</dt><dd${c}>${m.v}</dd>`;
       }).join('');
+      trDom(modal);
       if (!wasOpen) modal.showModal();
       dr.body.scrollTop = 0;
       // Navigation interne (ticket ↔ epic) : le bouton cliqué vient d'être détruit,
@@ -755,7 +799,7 @@
         options: ['story', 'task', 'epic'].filter((v) => allInfo.some((i) => i.type === v)).map((v) => ({ value: v, text: TYPES[v], icon: v })),
         test: (i, set) => set.has(i.type) },
       { id: 'label', label: 'Libellé',
-        options: [...new Set(allInfo.flatMap((i) => i.labels))].sort((a, b) => a.localeCompare(b, 'fr')).map((l) => ({ value: l, text: l })),
+        options: [...new Set(allInfo.flatMap((i) => i.labels))].sort((a, b) => a.localeCompare(b, LOCALE)).map((l) => ({ value: l, text: l })),
         test: (i, set) => i.labels.some((l) => set.has(l)) },
       { id: 'quick', label: 'Filtres rapides',
         options: [{ value: 'high', text: 'Priorité haute', icon: 'high' }, { value: 'project', text: 'Avec un projet concret' }],
@@ -821,7 +865,11 @@
         col.querySelector('.col-empty').hidden = n > 0;
       });
       // Annonce aux lecteurs d'écran (role="status")
-      status.textContent = announce ? `${shown} ticket${shown > 1 ? 's' : ''} affiché${shown > 1 ? 's' : ''}` + (q ? ` pour « ${search.value.trim()} »` : '') : '';
+      status.textContent = announce
+        ? (EN_MODE
+          ? `${shown} ticket${shown > 1 ? 's' : ''} shown` + (q ? ` for “${search.value.trim()}”` : '')
+          : `${shown} ticket${shown > 1 ? 's' : ''} affiché${shown > 1 ? 's' : ''}` + (q ? ` pour « ${search.value.trim()} »` : ''))
+        : '';
     }
   
     // Ouverture / fermeture des listes
@@ -874,7 +922,7 @@
       search.focus();
     });
     // Suggestions : n'apparaissent qu'à partir de 3 caractères, et seulement si un mot-clé correspond
-    const kwAll = [...new Set(Object.entries(KEYWORDS).filter(([k]) => TICKETS.has(k)).flatMap(([, l]) => l))].sort((a, b) => a.localeCompare(b, 'fr'));
+    const kwAll = [...new Set(Object.entries(KEYWORDS).filter(([k]) => TICKETS.has(k)).flatMap(([, l]) => l))].sort((a, b) => a.localeCompare(b, LOCALE));
     const dl = $('bf-datalist');
     function updateSuggestions() {
       const v = norm(search.value.trim());
@@ -890,16 +938,13 @@
       const d = DETAILS[key] || {};
       const ep = EPICS.find((e) => e.tickets.includes(key));
       const meta = [
-        { k: 'Pilier', v: esc(pillar) },
-        prioMeta(prio),
-        ASSIGNEE
+        { k: 'Pilier', v: esc(pillar) }
       ];
       if (ep) {
         meta.push({ k: 'Epic', full: true,
           v: `<button class="rel" type="button" data-epic="${esc(ep.key)}">${icon('epic', 'ty-epic')}<b>${esc(ep.key)}</b><span>${esc(ep.title)}</span></button>` });
       }
       meta.push({ k: 'Libellés', full: true, v: t.querySelector('.t-tags').innerHTML });
-      if ((KEYWORDS[key] || []).length) meta.push({ k: 'Mots-clés', full: true, v: chips(KEYWORDS[key]) });
       openModal({
         keyHtml: `${icon(type, 'ty-' + type)}<b>${esc(key)}</b> · ${TYPES[type]}`,
         title: t.querySelector('.t-title').textContent,
@@ -932,8 +977,8 @@
       const now = new Date();
       const nowM = now.getFullYear() * 12 + now.getMonth() + (now.getDate() - 1) / 30;
       const toM = (s) => { const [y, m, d = 1] = s.split('-').map(Number); return y * 12 + (m - 1) + (d - 1) / 30; };
-      const monthFmt = new Intl.DateTimeFormat('fr-FR', { month: 'short', year: 'numeric' });
-      const dayFmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      const monthFmt = new Intl.DateTimeFormat(LOCALE, { month: 'short', year: 'numeric' });
+      const dayFmt = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
       const fmtDay = (s) => { const [y, m, d] = s.split('-').map(Number); return dayFmt.format(new Date(y, m - 1, d)); };
       const fmt = (s) => { const [y, m] = s.split('-').map(Number); return monthFmt.format(new Date(y, m - 1, 1)); };
   
@@ -945,7 +990,7 @@
           ...it, idx, ms, s,
           e: ms ? s : (it.end === 'now' ? nowM : toM(it.end) + 1),
           when: (it.approx ? '≈ ' : '') + (ms ? (it.start.length > 7 ? fmtDay(it.start) : fmt(it.start))
-            : `${fmt(it.start)} – ${it.end === 'now' ? 'aujourd’hui' : fmt(it.end)}`)
+            : `${fmt(it.start)} – ${it.end === 'now' ? tr('aujourd’hui') : fmt(it.end)}`)
         };
       });
       const ROW_BY_ID = Object.fromEntries(ROWS.map((r) => [r.id, r]));
@@ -1023,7 +1068,7 @@
         });
   
         const todayX = px(nowM);
-        html += `<div class="tl-today${todayX + 90 > total ? ' flip' : ''}" style="left:${todayX}px"><span>Aujourd’hui</span></div></div>`;
+        html += `<div class="tl-today${todayX + 90 > total ? ' flip' : ''}" style="left:${todayX}px"><span>${tr('Aujourd’hui')}</span></div></div>`;
   
         tl.style.setProperty('--yw', YW + 'px');
         tl.innerHTML = html;
@@ -1059,11 +1104,11 @@
         ];
         if (i.role) meta.push({ k: 'Poste', v: esc(i.role) });
         if (i.contract && i.contract !== 'Freelance') meta.push({ k: 'Contrat', v: esc(i.contract) });   // en freelance, le type suffit
-        if (i.duration) meta.push({ k: 'Durée', v: esc(i.duration) + (i.approx ? ' (dates estimées)' : '') });
+        if (i.duration) meta.push({ k: 'Durée', v: esc(i.duration) + (i.approx ? tr(' (dates estimées)') : '') });
         if (i.place) meta.push({ k: 'Lieu', v: esc(i.place) });
         if (i.skills && i.skills.length) meta.push({ k: 'Compétences', full: true, v: chips(i.skills) });
         // Section « Liens » sous les compétences ; pas pour les formations, ni pour la barre Freelance (ses liens sont sur chaque mission)
-        if (i.row !== 'formation' && !i.tabs && (!i.ms || i.url || i.proto)) {
+        if (i.row !== 'formation' && !i.noLinks && (!i.ms || i.url || i.proto)) {
           meta.push(linksMeta(i));
         }
         const intro = i.ms ? 'Pourquoi ce jalon' : "Ce que j'y ai fait";
@@ -1152,7 +1197,7 @@
           ...(e.confidential ? [] : [linksMeta(e)]),
           ...(e.tickets.length ? [{ k: 'Tickets liés', full: true,
             v: e.tickets.map((k) => `<button class="rel" type="button" data-ticket="${esc(k)}">${ticketIcon(k)}<b>${esc(k)}</b><span>${esc(ticketTitle(k))}</span></button>`).join('') }] : [])
-        ]
+        ].filter((m) => !/^À renseigner/.test(m.v))
       });
     }
   
@@ -1164,7 +1209,7 @@
           <span class="e-key">${icon('epic', 'ty-epic')}${esc(e.key)}</span>
           <span class="e-main">
             <span class="e-title">${esc(e.title)}</span>
-            ${e.confidential ? `<span class="e-flow"><span class="after">${esc(e.summary)}</span></span>` : `<span class="e-flow"><span class="sr">Avant : </span><span>${esc(e.before)}</span><span class="arrow" aria-hidden="true">→</span><span class="sr">Après : </span><span class="after">${esc(e.after)}</span></span>`}
+            ${e.confidential || /^À renseigner/.test(e.before) ? `<span class="e-flow"><span class="after">${esc(e.summary || e.context)}</span></span>` : `<span class="e-flow"><span class="sr">Avant : </span><span>${esc(e.before)}</span><span class="arrow" aria-hidden="true">→</span><span class="sr">Après : </span><span class="after">${esc(e.after)}</span></span>`}
             <span class="e-tickets">${e.tickets.map((k) => `<span class="chip">${ticketIcon(k)}${esc(k)}</span>`).join('')}</span>
           </span>
           <span class="e-side">
@@ -1215,10 +1260,7 @@
             { h: "Ce que j'y apporterais", p: n.bring, accent: true }
           ],
           meta: [
-            { k: 'Statut', v: '<span class="lozenge todo">À faire</span>' },
-            prioMeta(n.prio),
             { k: 'Horizon', v: esc(n.horizon) },
-            ASSIGNEE,
             { k: 'Libellés', full: true, v: chips(n.labels) }
           ]
         });
@@ -1249,11 +1291,11 @@
       form.addEventListener('reset', () => { note.textContent = NOTE_DEFAULT; });
       form.addEventListener('submit', (ev) => {
         ev.preventDefault();
-        note.textContent = `Ta messagerie va s’ouvrir. Sinon, écris-moi à ${CONTACT.email}.`;
+        note.textContent = `${tr('Ta messagerie va s’ouvrir. Sinon, écris-moi à')} ${CONTACT.email}.`;
         const { type, summary, desc } = form.elements;
         const subject = `[${type.value}] ${summary.value.trim()}`;
         // CRLF : le saut de ligne attendu dans un lien mailto (RFC 6068), mieux compris par Outlook
-        const body = `${desc.value.trim()}\r\n\r\n— Type de demande : ${type.value}`;
+        const body = `${desc.value.trim()}\r\n\r\n— ${tr('Type de demande')} : ${type.value}`;
         window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       });
     }
@@ -1271,8 +1313,7 @@
        ================================================================== */
     (function principles() {
       const root = $('principles');
-      const figs = $('figures');
-      if (!root || !figs) return;
+      if (!root) return;
   
       root.innerHTML = PRINCIPLES.map((p, n) => {
         let proof = '';
@@ -1281,18 +1322,20 @@
           const ep = p.proof.kind === 'epic' ? EPIC_BY_KEY.get(p.proof.ref) : null;
           const head = ep
             ? `${icon('epic', 'ty-epic')}<b>${esc(ep.key)}</b><span>${esc(ep.title)}</span>`
-            : `${icon('brief')}<b>Expérience</b><span>${esc(p.proof.ref)}</span>`;
+            : p.proof.kind === 'ticket'
+              ? `${ticketIcon(p.proof.ref)}<b>${esc(p.proof.ref)}</b><span>${esc(ticketTitle(p.proof.ref))}</span>`
+              : `${icon('brief')}<b>Expérience</b><span>${esc(p.proof.ref)}</span>`;
           proof = `<button class="pproof" type="button" data-kind="${esc(p.proof.kind)}" data-ref="${esc(p.proof.ref)}">
             <span class="pp-head"><span class="pp-label">Sur un vrai projet</span></span>
             <span class="pp-head">${head}</span>
             <span class="pp-fact">${esc(p.proof.fact)}</span>
-            <span class="pp-go">${p.proof.kind === 'epic' ? 'Lire l’étude de cas' : 'Voir l’expérience'} →</span>
+            <span class="pp-go">${p.proof.kind === 'epic' ? 'Lire l’étude de cas' : p.proof.kind === 'ticket' ? 'Voir le ticket' : 'Voir l’expérience'} →</span>
           </button>`;
         }
         return `<li class="pcard reveal">
           <div class="pcard-top">
             <span class="pico"><svg class="ico" aria-hidden="true"><use href="#${esc(p.icon)}"/></svg></span>
-            <span class="pnum">Principe ${n + 1}</span>
+            <span class="pnum">${tr('Principe')} ${n + 1}</span>
           </div>
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.text)}</p>
@@ -1300,17 +1343,11 @@
         </li>`;
       }).join('');
   
-      figs.innerHTML = RESULTS.map((r) => `
-        <div class="fig" role="listitem">
-          <span class="fig-n">${esc(r.n)}</span>
-          <span class="fig-l">${esc(r.l)}</span>
-          <span class="fig-src">${esc(r.src)}</span>
-        </div>`).join('');
-  
       root.addEventListener('click', (e) => {
         const b = e.target.closest('.pproof');
         if (!b) return;
         if (b.dataset.kind === 'epic') openEpic(b.dataset.ref);
+        else if (b.dataset.kind === 'ticket') openTicket(b.dataset.ref);
         else openTimelineByTitle(b.dataset.ref);
       });
     })();
@@ -1386,13 +1423,13 @@
         root.dataset.theme = t;
         if (meta) meta.content = BAR[t];
         const toLight = t === 'dark';                       // le bouton propose l'autre mode
-        const label = toLight ? 'Passer en mode clair' : 'Passer en mode sombre';
+        const label = tr(toLight ? 'Passer en mode clair' : 'Passer en mode sombre');
         btns.forEach((b) => {
           b.setAttribute('aria-label', label);
           b.title = label;
           b.querySelector('use')?.setAttribute('href', toLight ? '#i-sun' : '#i-moon');
           const lbl = b.querySelector('.lbl');
-          if (lbl) lbl.textContent = toLight ? 'Mode clair' : 'Mode sombre';
+          if (lbl) lbl.textContent = tr(toLight ? 'Mode clair' : 'Mode sombre');
         });
       }
   
@@ -1404,5 +1441,33 @@
   
       apply(root.dataset.theme === 'light' ? 'light' : 'dark');
     })();
+  
+    /* ==================================================================
+       11. Langue : bouton FR / EN, choix mémorisé (la page se recharge dans l'autre langue)
+       ================================================================== */
+    (function languageSwitch() {
+      const other = LANG === 'en' ? 'fr' : 'en';
+      // Drapeaux dessinés en SVG (les émojis de drapeaux ne s'affichent pas sous Windows)
+      const FLAGS = {
+        fr: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>',
+        en: '<svg class="flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></svg>'
+      };
+      document.querySelectorAll('[data-lang-btn]').forEach((b) => {
+        b.innerHTML = FLAGS[other];   // le bouton montre le drapeau de la langue vers laquelle on bascule
+        b.setAttribute('aria-label', other === 'en' ? 'Switch to English' : 'Passer en français');
+        b.title = other === 'en' ? 'English' : 'Français';
+        b.setAttribute('lang', other);
+        b.addEventListener('click', () => {
+          try { localStorage.setItem('lang', other); } catch (e) { /* choix non mémorisé */ }
+          const u = new URL(location.href);
+          u.searchParams.delete('lang');
+          history.replaceState(null, '', u);
+          location.reload();
+        });
+      });
+    })();
+  
+    trDom(document.body);   // textes générés par le script (listes, filtres, chronologie…)
   })();
+  
   
